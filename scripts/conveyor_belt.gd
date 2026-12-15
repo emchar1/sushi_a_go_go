@@ -1,11 +1,17 @@
 extends StaticBody3D
+class_name ConveyorBelt
 
 # PROPERTIES
 
-@export var speed: float = PI / 4
+@export var speed: float = PI / 8
+
+@onready var conveyor_belt_mesh = $MeshInstance3D
 @onready var belt_nodes = $BeltNodes
 
 var belts: Array[Node] = []
+var belt_radius: float:
+	get:
+		return conveyor_belt_mesh.scale.x
 
 
 # FUNCTIONS
