@@ -27,7 +27,7 @@ environment = SubResource("Environment_u3pco")
 transform = Transform3D(1, 0, 0, 0, 0.9384272, 0.34547698, 0, -0.34547698, 0.9384272, 0, 3.5289326, 1.8931918)
 
 [node name="CameraController" parent="." unique_id=1757878680 instance=ExtResource("1_o5qli")]
-transform = Transform3D(1, 0, 0, 0, 0.49999994, 0.8660254, 0, -0.8660254, 0.49999994, 0, 20, 12)
+transform = Transform3D(1, 0, 0, 0, 0.46947157, 0.8829475, 0, -0.8829475, 0.46947157, 0, 30, 15)
 
 [node name="LevelScene" parent="." unique_id=866000741 instance=ExtResource("4_jyhfs")]
 
@@ -37,3 +37,12 @@ speed = 5.0
 
 [node name="Plate" parent="." unique_id=450191735 instance=ExtResource("5_tbgi4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 10, 0)
+
+[node name="Plate2" parent="." unique_id=242570160 instance=ExtResource("5_tbgi4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 20, 0)
+
+[node name="Plate3" parent="." unique_id=496536510 instance=ExtResource("5_tbgi4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 40, 0)
+
+[node name="Plate4" parent="." unique_id=2048650958 instance=ExtResource("5_tbgi4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 80, 0)

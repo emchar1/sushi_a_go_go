@@ -1,13 +1,14 @@
 [gd_scene format=3 uid="uid://dmlnqdmj6jnhm"]
 
 [ext_resource type="PackedScene" uid="uid://rotnvo3tskdj" path="res://scenes/conveyor_belt.tscn" id="1_386oa"]
+[ext_resource type="PackedScene" uid="uid://cuqamgrmkdhv4" path="res://scenes/table.tscn" id="1_bl4ss"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jpsmn"]
-albedo_color = Color(0.34901962, 0.24313726, 0.53333336, 1)
+albedo_color = Color(0.61542195, 0.61542195, 0.61542195, 1)
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_u3pco"]
 material = SubResource("StandardMaterial3D_jpsmn")
-top_radius = 8.0
+top_radius = 12.0
 bottom_radius = 0.0
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_2lmhc"]
@@ -24,6 +25,25 @@ mesh = SubResource("CylinderMesh_u3pco")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=162974720]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
 shape = SubResource("CylinderShape3D_2lmhc")
+
+[node name="Tables" type="Node3D" parent="." unique_id=1629914964]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 0, 0, 0)
+
+[node name="Table" parent="Tables" unique_id=97247728 instance=ExtResource("1_bl4ss")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 10, 1.5, 0)
+color = Color(1, 0.5019608, 1, 1)
+
+[node name="Table2" parent="Tables" unique_id=1858081135 instance=ExtResource("1_bl4ss")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 10)
+color = Color(1, 1, 0.5019608, 1)
+
+[node name="Table3" parent="Tables" unique_id=412753541 instance=ExtResource("1_bl4ss")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -10, 1.5, 0)
+color = Color(0.5019608, 1, 0.5019608, 1)
+
+[node name="Table4" parent="Tables" unique_id=2046679182 instance=ExtResource("1_bl4ss")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1.5, -10)
+color = Color(0.5019608, 1, 1, 1)
 
 [node name="ConveyorBelt" parent="." unique_id=703128285 instance=ExtResource("1_386oa")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)

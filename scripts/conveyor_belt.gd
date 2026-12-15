@@ -42,4 +42,4 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	rotation.y -= speed * delta
+	belt_nodes.rotation.y -= speed * delta

@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://cuqamgrmkdhv4"]
+
+[ext_resource type="Script" uid="uid://csghqsm87mia" path="res://scripts/table.gd" id="1_02ppr"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_u3pco"]
+top_radius = 1.5
+height = 1.0
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_u3pco"]
+height = 1.0
+radius = 1.5
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_lb7rc"]
+radius = 2.0
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_jpsmn"]
+radius = 1.5
+
+[node name="Table" type="StaticBody3D" unique_id=97247728]
+collision_mask = 0
+script = ExtResource("1_02ppr")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=469395912]
+mesh = SubResource("CylinderMesh_u3pco")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1393390735]
+shape = SubResource("CylinderShape3D_u3pco")
+
+[node name="PlayerDetector" type="Area3D" parent="." unique_id=195804954]
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PlayerDetector" unique_id=1053954512]
+shape = SubResource("CylinderShape3D_lb7rc")
+
+[node name="SushiDetector" type="Area3D" parent="." unique_id=1400229765]
+collision_mask = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SushiDetector" unique_id=1030477092]
+shape = SubResource("CylinderShape3D_jpsmn")
+
+[node name="PlayerMarker3D" type="Marker3D" parent="." unique_id=59023201]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)
+
+[node name="SushiMarker3D" type="Marker3D" parent="." unique_id=559615601]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+
+[connection signal="body_entered" from="PlayerDetector" to="." method="_on_player_detector_body_entered"]
+[connection signal="body_entered" from="SushiDetector" to="." method="_on_sushi_detector_body_entered"]
