@@ -5,7 +5,8 @@ class_name Player
 
 signal did_bump_into_wall
 
-@export var speed: float = 20.0
+@export var speed: float = 5.0
+@export var rot_speed: float = 20.0
 
 var move_dir: Vector2
 
@@ -18,7 +19,7 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	_read_input()
-	_read_movement()
+	_read_movement(delta)
 	
 	move_and_slide()
 
@@ -53,13 +54,20 @@ func _read_input() -> void:
 		print("Cancel pressed")
 
 
-func _read_movement() -> void:
+func _read_movement(delta: float) -> void:
+	# Player Rotation
+	if move_dir:
+		var target_rot = atan2(-move_dir.x, -move_dir.y)
+		rotation.y = lerp_angle(rotation.y, target_rot, rot_speed * delta)
+	
+	# Player Movement
 	velocity.x = move_dir.x * speed
 	velocity.z = move_dir.y * speed
+	
 
 
 # SIGNAL CALLBACK FUNCTIONS
 
 func _on_body_collider_body_entered(body: Node3D) -> void:
-	if body.is_in_group("world"):
+	if body.is_in_group("conveyor_belt"):
 		did_bump_into_wall.emit()

@@ -3,7 +3,8 @@
 [ext_resource type="Script" uid="uid://kor7tgyq5nyu" path="res://scripts/main.gd" id="1_0wfyh"]
 [ext_resource type="PackedScene" uid="uid://dtl8dv746mrep" path="res://scenes/camera_controller.tscn" id="1_o5qli"]
 [ext_resource type="PackedScene" uid="uid://cfam81uk4tt66" path="res://scenes/player.tscn" id="3_sugp2"]
-[ext_resource type="PackedScene" uid="uid://rotnvo3tskdj" path="res://scenes/level_scene.tscn" id="4_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://rotnvo3tskdj" path="res://scenes/conveyor_belt.tscn" id="4_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://ng6smk6c1vu3" path="res://scenes/plate.tscn" id="5_tbgi4"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_b0a42"]
 
@@ -30,4 +31,7 @@ transform = Transform3D(1, 0, 0, 0, 0.49999994, 0.8660254, 0, -0.8660254, 0.4999
 
 [node name="Player" parent="." unique_id=2042798181 instance=ExtResource("3_sugp2")]
 
-[node name="LevelScene" parent="." unique_id=1905719223 instance=ExtResource("4_jyhfs")]
+[node name="ConveyorBelt" parent="." unique_id=1905719223 instance=ExtResource("4_jyhfs")]
+
+[node name="Plate" parent="." unique_id=450191735 instance=ExtResource("5_tbgi4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7375488, 7.8269043)

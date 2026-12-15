@@ -1,0 +1,191 @@
+[gd_scene format=3 uid="uid://rotnvo3tskdj"]
+
+[ext_resource type="Script" uid="uid://tep6wjvuhhxt" path="res://scripts/conveyor_belt.gd" id="1_65uwv"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jpsmn"]
+albedo_color = Color(0.6117647, 0.59607846, 0.7294118, 1)
+
+[sub_resource type="TorusMesh" id="TorusMesh_lb7rc"]
+material = SubResource("StandardMaterial3D_jpsmn")
+inner_radius = 0.9
+rings = 16
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_65uwv"]
+albedo_color = Color(0, 0.9411765, 1, 1)
+
+[sub_resource type="PrismMesh" id="PrismMesh_u3pco"]
+material = SubResource("StandardMaterial3D_65uwv")
+size = Vector3(1, 1, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lb7rc"]
+size = Vector3(4, 1, 0.8)
+
+[node name="ConveyorBelt" type="StaticBody3D" unique_id=703128285 groups=["conveyor_belt"]]
+collision_mask = 6
+script = ExtResource("1_65uwv")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1730574928]
+transform = Transform3D(8, 0, 0, 0, 8, 0, 0, 0, 8, 0, 0, 0)
+mesh = SubResource("TorusMesh_lb7rc")
+
+[node name="BeltNodes" type="Node3D" parent="." unique_id=919651738]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="BeltNodes" unique_id=965737151]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -7.535, 0.4, 0)
+mesh = SubResource("PrismMesh_u3pco")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="BeltNodes" unique_id=1243798284]
+transform = Transform3D(0.9814196, 0.19187376, 8.387068e-09, 0, -4.371139e-08, 1, 0.19187376, -0.9814196, -4.2899213e-08, -7.252915, 0.4, -1.7167764)
+mesh = SubResource("PrismMesh_u3pco")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="BeltNodes" unique_id=1426936396]
+transform = Transform3D(0.84335667, 0.53735423, 2.3488496e-08, 1.5808101e-15, -4.371139e-08, 1, 0.53735423, -0.84335667, -3.6864286e-08, -6.681869, 0.4, -3.4354057)
+mesh = SubResource("PrismMesh_u3pco")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="BeltNodes" unique_id=1072119656]
+transform = Transform3D(0.8086177, 0.58833444, 2.5716915e-08, -3.4973484e-15, -4.3711385e-08, 1, 0.58833444, -0.8086177, -3.53458e-08, -5.616539, 0.4, -5.0360928)
+mesh = SubResource("PrismMesh_u3pco")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="BeltNodes" unique_id=1976443982]
+transform = Transform3D(0.5810685, 0.81385463, 3.5574722e-08, -5.090973e-15, -4.371139e-08, 1, 0.81385463, -0.5810685, -2.5399308e-08, -4.0720177, 0.4, -6.222577)
+mesh = SubResource("PrismMesh_u3pco")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="BeltNodes" unique_id=278608583]
+transform = Transform3D(0.29496005, 0.9555096, 4.176666e-08, -5.090973e-15, -4.371139e-08, 1, 0.9555096, -0.29496005, -1.2893111e-08, -2.2488227, 0.4, -7.184945)
+mesh = SubResource("PrismMesh_u3pco")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="BeltNodes" unique_id=1079406126]
+transform = Transform3D(0.11061858, 0.993863, 4.344314e-08, -5.090973e-15, -4.371139e-08, 1, 0.993863, -0.11061858, -4.8352864e-09, -0.22724149, 0.4, -7.5367303)
+mesh = SubResource("PrismMesh_u3pco")
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="BeltNodes" unique_id=470718733]
+transform = Transform3D(-0.1725877, 0.98499423, 4.3055472e-08, -6.3883238e-15, -4.371139e-08, 1, 0.98499423, 0.1725877, 7.544054e-09, 1.8702736, 0.4, -7.2443457)
+mesh = SubResource("PrismMesh_u3pco")
+
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="BeltNodes" unique_id=1408677436]
+transform = Transform3D(-0.5930393, 0.80517364, 3.5195256e-08, -6.3883238e-15, -4.371139e-08, 1, 0.80517364, 0.5930393, 2.5922576e-08, 3.7356849, 0.4, -6.510831)
+mesh = SubResource("PrismMesh_u3pco")
+
+[node name="MeshInstance3D10" type="MeshInstance3D" parent="BeltNodes" unique_id=877065378]
+transform = Transform3D(-0.7145086, 0.6996268, 3.0581653e-08, -6.3883238e-15, -4.371139e-08, 1, 0.6996268, 0.7145086, 3.123217e-08, 5.287007, 0.4, -5.3662953)
+mesh = SubResource("PrismMesh_u3pco")
+
+[node name="MeshInstance3D11" type="MeshInstance3D" parent="BeltNodes" unique_id=384812348]
+transform = Transform3D(-0.8210246, 0.570893, 2.495452e-08, -6.3883238e-15, -4.371139e-08, 1, 0.570893, 0.8210246, 3.588813e-08, 6.4011674, 0.4, -3.8712344)
+mesh = SubResource("PrismMesh_u3pco")
+
+[node name="MeshInstance3D12" type="MeshInstance3D" parent="BeltNodes" unique_id=1780404216]
+transform = Transform3D(-0.9669077, 0.25512677, 1.1151941e-08, -6.3883238e-15, -4.371139e-08, 1, 0.25512677, 0.9669077, 4.2264887e-08, 7.2524166, 0.4, -1.9552776)
+mesh = SubResource("PrismMesh_u3pco")
+
+[node name="MeshInstance3D13" type="MeshInstance3D" parent="BeltNodes" unique_id=1875455327]
+transform = Transform3D(-0.9992217, -0.03945014, -1.7244277e-09, -6.3883238e-15, -4.371139e-08, 1, -0.03945014, 0.9992217, 4.3677368e-08, 7.5524654, 0.4, -0.06637108)
+mesh = SubResource("PrismMesh_u3pco")
+
+[node name="MeshInstance3D14" type="MeshInstance3D" parent="BeltNodes" unique_id=1841644669]
+transform = Transform3D(-0.9816011, -0.19094354, -8.346406e-09, 1.0039171e-15, -4.3711392e-08, 1, -0.19094354, 0.9816011, 4.2907146e-08, 7.240326, 0.4, 1.7212098)
+mesh = SubResource("PrismMesh_u3pco")
+
+[node name="MeshInstance3D15" type="MeshInstance3D" parent="BeltNodes" unique_id=1705000605]
+transform = Transform3D(-0.84386563, -0.53655475, -2.345355e-08, 1.5808101e-15, -4.371139e-08, 1, -0.53655475, 0.84386563, 3.6886533e-08, 6.670909, 0.4, 3.4403791)
+mesh = SubResource("PrismMesh_u3pco")
+
+[node name="MeshInstance3D16" type="MeshInstance3D" parent="BeltNodes" unique_id=2060171530]
+transform = Transform3D(-0.80917495, -0.5875678, -2.5683404e-08, -3.4973484e-15, -4.3711385e-08, 1, -0.5875678, 0.80917495, 3.537015e-08, 5.607096, 0.4, 5.0420747)
+mesh = SubResource("PrismMesh_u3pco")
+
+[node name="MeshInstance3D17" type="MeshInstance3D" parent="BeltNodes" unique_id=1818798461]
+transform = Transform3D(-0.58183956, -0.8133036, -3.555063e-08, -3.6660615e-15, -4.371139e-08, 1, -0.8133036, 0.58183956, 2.5433016e-08, 4.0637007, 0.4, 6.2300224)
+mesh = SubResource("PrismMesh_u3pco")
+
+[node name="MeshInstance3D18" type="MeshInstance3D" parent="BeltNodes" unique_id=1772429082]
+transform = Transform3D(-0.29586548, -0.95522964, -4.175442e-08, -5.090973e-15, -4.371139e-08, 1, -0.95522964, 0.29586548, 1.2932688e-08, 2.2414184, 0.4, 7.1941185)
+mesh = SubResource("PrismMesh_u3pco")
+
+[node name="MeshInstance3D19" type="MeshInstance3D" parent="BeltNodes" unique_id=1384272174]
+transform = Transform3D(-0.11156045, -0.9937578, -4.3438543e-08, -5.023095e-15, -4.3711385e-08, 1, -0.9937578, 0.11156045, 4.8764575e-09, 0.22017142, 0.4, 7.5478187)
+mesh = SubResource("PrismMesh_u3pco")
+
+[node name="MeshInstance3D20" type="MeshInstance3D" parent="BeltNodes" unique_id=1536745802]
+transform = Transform3D(0.17165405, -0.9851574, -4.30626e-08, -7.323772e-15, -4.3711385e-08, 1, -0.9851574, -0.17165405, -7.503244e-09, -1.8776199, 0.4, 7.257422)
+mesh = SubResource("PrismMesh_u3pco")
+
+[node name="MeshInstance3D21" type="MeshInstance3D" parent="BeltNodes" unique_id=1822531369]
+transform = Transform3D(0.59227574, -0.8057353, -3.521981e-08, -7.852799e-15, -4.371139e-08, 1, -0.8057353, -0.59227574, -2.5889204e-08, -3.7437255, 0.4, 6.525676)
+mesh = SubResource("PrismMesh_u3pco")
+
+[node name="MeshInstance3D22" type="MeshInstance3D" parent="BeltNodes" unique_id=1995103178]
+transform = Transform3D(0.71384513, -0.7003036, -3.061123e-08, -6.3883238e-15, -4.371139e-08, 1, -0.7003036, -0.71384513, -3.120316e-08, -5.2961307, 0.4, 5.3826113)
+mesh = SubResource("PrismMesh_u3pco")
+
+[node name="MeshInstance3D23" type="MeshInstance3D" parent="BeltNodes" unique_id=2046160681]
+transform = Transform3D(0.8204832, -0.5716707, -2.4988518e-08, -4.9643784e-15, -4.371139e-08, 1, -0.5716707, -0.8204832, -3.5864453e-08, -6.411708, 0.4, 3.888607)
+mesh = SubResource("PrismMesh_u3pco")
+
+[node name="MeshInstance3D24" type="MeshInstance3D" parent="BeltNodes" unique_id=117308938]
+transform = Transform3D(0.9666653, -0.25604302, -1.1191991e-08, -6.3883238e-15, -4.371139e-08, 1, -0.25604302, -0.9666653, -4.2254296e-08, -7.2647734, 0.4, 1.9734578)
+mesh = SubResource("PrismMesh_u3pco")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1079667808]
+transform = Transform3D(0.98162717, 0, 0.190809, 0, 1, 0, -0.190809, 0, 0.98162717, 1.5, 0, 7.3)
+shape = SubResource("BoxShape3D_lb7rc")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=1750022992]
+transform = Transform3D(0.83407277, 0, 0.55165446, 0, 1, 0, -0.55165446, 0, 0.83407277, 4.119891, 0, 6.221855)
+shape = SubResource("BoxShape3D_lb7rc")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="." unique_id=1321761579]
+transform = Transform3D(0.56257236, 0, 0.82674813, 0, 1, 0, -0.82674813, 0, 0.56257236, 6.255475, 0, 4.04687)
+shape = SubResource("BoxShape3D_lb7rc")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="." unique_id=1036069217]
+transform = Transform3D(0.19577396, 0, 0.98064905, 0, 1, 0, -0.98064905, 0, 0.19577396, 7.3272066, 0, 1.3833022)
+shape = SubResource("BoxShape3D_lb7rc")
+
+[node name="CollisionShape3D5" type="CollisionShape3D" parent="." unique_id=292236778]
+transform = Transform3D(-0.19371565, 0, 0.9810577, 0, 1, 0, -0.9810577, 0, -0.19371565, 7.3272076, 0, -1.4693948)
+shape = SubResource("BoxShape3D_lb7rc")
+
+[node name="CollisionShape3D6" type="CollisionShape3D" parent="." unique_id=1899757613]
+transform = Transform3D(-0.5590614, 0, 0.82912624, 0, 1, 0, -0.82912624, 0, -0.5590614, 6.208194, 0, -4.172365)
+shape = SubResource("BoxShape3D_lb7rc")
+
+[node name="CollisionShape3D7" type="CollisionShape3D" parent="." unique_id=775689175]
+transform = Transform3D(-0.8307525, 0, 0.556642, 0, 1, 0, -0.556642, 0, -0.8307525, 4.0962515, 0, -6.2449055)
+shape = SubResource("BoxShape3D_lb7rc")
+
+[node name="CollisionShape3D8" type="CollisionShape3D" parent="." unique_id=63096018]
+transform = Transform3D(-0.9811621, 0, 0.19318658, 0, 1, 0, -0.19318658, 0, -0.9811621, 1.4248028, 0, -7.3245173)
+shape = SubResource("BoxShape3D_lb7rc")
+
+[node name="CollisionShape3D9" type="CollisionShape3D" parent="." unique_id=211663242]
+transform = Transform3D(-0.9799848, 0, -0.19907218, 0, 1, 0, 0.19907218, 0, -0.9799848, -1.4357753, 0, -7.3245173)
+shape = SubResource("BoxShape3D_lb7rc")
+
+[node name="CollisionShape3D10" type="CollisionShape3D" parent="." unique_id=247938803]
+transform = Transform3D(-0.8251168, 0, -0.5649621, 0, 1, 0, 0.5649621, 0, -0.8251168, -4.130865, 0, -6.213383)
+shape = SubResource("BoxShape3D_lb7rc")
+
+[node name="CollisionShape3D11" type="CollisionShape3D" parent="." unique_id=1354585543]
+transform = Transform3D(-0.5509269, 0, -0.8345534, 0, 1, 0, 0.8345534, 0, -0.5509269, -6.1955247, 0, -4.1250825)
+shape = SubResource("BoxShape3D_lb7rc")
+
+[node name="CollisionShape3D12" type="CollisionShape3D" parent="." unique_id=2080069313]
+transform = Transform3D(-0.19213632, 0, -0.9813682, 0, 1, 0, 0.9813682, 0, -0.19213632, -7.322419, 0, -1.422112)
+shape = SubResource("BoxShape3D_lb7rc")
+
+[node name="CollisionShape3D13" type="CollisionShape3D" parent="." unique_id=152884254]
+transform = Transform3D(0.20045164, 0, -0.97970355, 0, 1, 0, 0.97970355, 0, 0.20045164, -7.2908974, 0, 1.4621071)
+shape = SubResource("BoxShape3D_lb7rc")
+
+[node name="CollisionShape3D14" type="CollisionShape3D" parent="." unique_id=392596993]
+transform = Transform3D(0.56117094, 0, -0.82769984, 0, 1, 0, 0.82769984, 0, 0.56117094, -6.1561217, 0, 4.188718)
+shape = SubResource("BoxShape3D_lb7rc")
+
+[node name="CollisionShape3D15" type="CollisionShape3D" parent="." unique_id=1543426675]
+transform = Transform3D(0.83082485, 0, -0.55653375, 0, 1, 0, 0.55653375, 0, 0.83082485, -4.0835824, 0, 6.213976)
+shape = SubResource("BoxShape3D_lb7rc")
+
+[node name="CollisionShape3D16" type="CollisionShape3D" parent="." unique_id=415594998]
+transform = Transform3D(0.98201114, 0, -0.18882215, 0, 1, 0, 0.18882215, 0, 0.98201114, -1.4200139, 0, 7.309349)
+shape = SubResource("BoxShape3D_lb7rc")

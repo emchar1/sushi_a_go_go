@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://ng6smk6c1vu3"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jpsmn"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_u3pco"]
+material = SubResource("StandardMaterial3D_jpsmn")
+top_radius = 0.8
+bottom_radius = 0.7
+height = 0.02
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_2lmhc"]
+height = 0.02
+radius = 0.8
+
+[node name="Plate" type="RigidBody3D" unique_id=450191735]
+collision_layer = 4
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1168430929]
+mesh = SubResource("CylinderMesh_u3pco")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=531205527]
+shape = SubResource("CylinderShape3D_2lmhc")

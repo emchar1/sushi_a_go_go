@@ -61,6 +61,12 @@ action_cancel={
 ]
 }
 
+[layer_names]
+
+3d_physics/layer_1="World"
+3d_physics/layer_2="Player"
+3d_physics/layer_3="Sushi"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"
