@@ -36,13 +36,13 @@ transform = Transform3D(1, 0, 0, 0, 0.46947157, 0.8829475, 0, -0.8829475, 0.4694
 transform = Transform3D(-1, -2.5997338e-08, -8.346784e-08, 0, 0.9547608, -0.29737487, 8.742278e-08, -0.29737487, -0.9547608, 0, 2, 0)
 
 [node name="Plate" parent="." unique_id=450191735 instance=ExtResource("5_tbgi4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 10, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 10, 0)
 
 [node name="Plate2" parent="." unique_id=242570160 instance=ExtResource("5_tbgi4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 20, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 20, 0)
 
 [node name="Plate3" parent="." unique_id=496536510 instance=ExtResource("5_tbgi4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 40, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 40, 0)
 
 [node name="Plate4" parent="." unique_id=2048650958 instance=ExtResource("5_tbgi4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 80, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 80, 0)
