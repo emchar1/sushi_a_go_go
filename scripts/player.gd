@@ -5,8 +5,10 @@ class_name Player
 
 @export var speed: float = 5.0
 @export var rot_speed: float = 20.0
+@export var sway_max: float = 0.2
 
 var move_dir: Vector2
+var switch_sway: bool = false
 
 
 # FUNCTIONS
@@ -57,6 +59,12 @@ func _read_movement(delta: float) -> void:
 	if move_dir:
 		var target_rot = atan2(-move_dir.x, -move_dir.y)
 		rotation.y = lerp_angle(rotation.y, target_rot, rot_speed * delta)
+		rotation.z += delta * (-2.0 if switch_sway else 2.0)
+		
+		if rotation.z >= sway_max:
+			switch_sway = true
+		elif rotation.z <= -sway_max:
+			switch_sway = false
 	
 	# Player Movement
 	velocity.x = move_dir.x * speed
