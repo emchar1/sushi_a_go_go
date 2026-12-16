@@ -7,7 +7,7 @@
 [sub_resource type="CylinderMesh" id="CylinderMesh_u3pco"]
 material = SubResource("StandardMaterial3D_jpsmn")
 top_radius = 0.8
-bottom_radius = 0.7
+bottom_radius = 0.8
 height = 0.02
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_2lmhc"]
