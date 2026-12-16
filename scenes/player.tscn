@@ -8,12 +8,10 @@ albedo_color = Color(1, 0.5764706, 0.5137255, 1)
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_u3pco"]
 material = SubResource("StandardMaterial3D_jpsmn")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qhqgy"]
-albedo_color = Color(0, 0, 0, 1)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3vyb7"]
 
-[sub_resource type="PrismMesh" id="PrismMesh_u3pco"]
-material = SubResource("StandardMaterial3D_qhqgy")
-size = Vector3(1.2, 0.5, 1.2)
+[sub_resource type="CylinderMesh" id="CylinderMesh_a74lg"]
+material = SubResource("StandardMaterial3D_3vyb7")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4tab5"]
 
@@ -22,11 +20,11 @@ material = SubResource("StandardMaterial3D_4tab5")
 radius = 0.1
 height = 0.4
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3vyb7"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qhqgy"]
 albedo_color = Color(0, 0, 0, 1)
 
 [sub_resource type="SphereMesh" id="SphereMesh_lb7rc"]
-material = SubResource("StandardMaterial3D_3vyb7")
+material = SubResource("StandardMaterial3D_qhqgy")
 radius = 0.1
 height = 0.2
 
@@ -55,21 +53,16 @@ outer_radius = 0.236
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_lb7rc"]
 
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_u3pco"]
-height = 1.0
-radius = 0.6
-
-[node name="Player" type="CharacterBody3D" unique_id=2042798181]
+[node name="Player" type="CharacterBody3D" unique_id=2042798181 groups=["player"]]
 collision_layer = 2
 script = ExtResource("1_3vyb7")
-speed = null
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1452832160]
 mesh = SubResource("CapsuleMesh_u3pco")
 
 [node name="HatMesh" type="MeshInstance3D" parent="MeshInstance3D" unique_id=1578613478]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9577942, 0)
-mesh = SubResource("PrismMesh_u3pco")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+mesh = SubResource("CylinderMesh_a74lg")
 
 [node name="LEyeMesh" type="MeshInstance3D" parent="MeshInstance3D" unique_id=1484769739]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2617476, 0.2597499, -0.5454794)
@@ -97,11 +90,3 @@ mesh = SubResource("TorusMesh_u3pco")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1217024038]
 shape = SubResource("CapsuleShape3D_lb7rc")
-
-[node name="BodyCollider" type="Area3D" parent="." unique_id=988344842]
-collision_layer = 2
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="BodyCollider" unique_id=1873543907]
-shape = SubResource("CylinderShape3D_u3pco")
-
-[connection signal="body_entered" from="BodyCollider" to="." method="_on_body_collider_body_entered"]

@@ -9,7 +9,8 @@ class_name Table
 @onready var player_marker = $PlayerMarker3D
 @onready var sushi_marker = $SushiMarker3D
 
-var is_full: bool = false
+var plate_position_orig: Vector3 = Vector3.ZERO
+var has_plate: bool = false
 
 
 # FUNCTIONS
@@ -33,13 +34,38 @@ func _on_player_detector_body_entered(body: Node3D) -> void:
 
 
 func _on_sushi_detector_body_entered(body: Node3D) -> void:
-	if body.is_in_group("sushi"):
-		if is_full:
+	if body.is_in_group("plate"):
+		if has_plate:
 			return
 		
 		var plate = body as Plate
 		
 		if plate:
-			plate.is_on_belt = false
-			plate.global_position = sushi_marker.global_position
-			is_full = true
+			if not plate.did_finish_eating.is_connected(_put_plate_back_on_belt):
+				plate.did_finish_eating.connect(_put_plate_back_on_belt)
+			
+			has_plate = true
+			plate.location = Plate.Location.TABLE
+			plate_position_orig = plate.global_position
+			
+			var tween = create_tween()
+			tween.tween_property(
+				plate,
+				"global_position",
+				sushi_marker.global_position,
+				0.25
+			)
+
+
+func _put_plate_back_on_belt(plate: Plate) -> void:
+	plate.did_finish_eating.disconnect(_put_plate_back_on_belt)
+	
+	has_plate = false
+	
+	var tween = create_tween()
+	tween.tween_property(
+		plate,
+		"global_position",
+		plate_position_orig,
+		0.25
+	)

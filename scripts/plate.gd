@@ -3,6 +3,12 @@ class_name Plate
 
 # PROPERTIES
 
+enum Location {
+	TABLE, BELT, NONE
+}
+
+signal did_finish_eating(plate: Plate)
+
 var move_dir: float
 
 var belt_center: Vector3
@@ -10,17 +16,36 @@ var belt_radius: float
 var belt_speed: float
 var belt_angle: float
 
-var is_on_belt: bool = false
+var eat_speed: float = 5.0
+var eat_timer: float = 0.0
+
+var location: Location = Location.NONE
 
 
 # FUNCTIONS
 
+func _process(delta: float) -> void:
+	_eat_sushi(delta)
+
+
 func _physics_process(delta: float) -> void:
-	move_on_belt(delta)
+	_move_on_belt(delta)
 
 
-func move_on_belt(delta: float) -> void:
-	if not is_on_belt:
+func _eat_sushi(delta: float) -> void:
+	if location != Location.TABLE:
+		return
+	
+	eat_timer += delta
+	
+	if eat_timer >= eat_speed:
+		did_finish_eating.emit(self)
+		eat_timer = 0
+		location = Location.BELT
+
+
+func _move_on_belt(delta: float) -> void:
+	if location != Location.BELT:
 		return
 	
 	belt_angle += belt_speed * delta
@@ -28,11 +53,13 @@ func move_on_belt(delta: float) -> void:
 	global_position.z = belt_center.z + sin(belt_angle) * belt_radius
 
 
+# SIGNAL CALLBACK FUNCTIONS
+
 func _on_belt_detector_body_entered(body: Node3D) -> void:
 	if body.is_in_group("conveyor_belt"):
 		var conveyor_belt = body as ConveyorBelt
 		
 		if conveyor_belt:
-			is_on_belt = true
+			location = Location.BELT
 			belt_radius = conveyor_belt.belt_radius
 			belt_speed = body.speed

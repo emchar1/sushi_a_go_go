@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://cuqamgrmkdhv4" path="res://scenes/table.tscn" id="1_bl4ss"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jpsmn"]
-albedo_color = Color(0.61542195, 0.61542195, 0.61542195, 1)
+albedo_color = Color(0.6156863, 0.6156863, 0.7921569, 1)
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_u3pco"]
 material = SubResource("StandardMaterial3D_jpsmn")
@@ -47,3 +47,4 @@ color = Color(0.5019608, 1, 1, 1)
 
 [node name="ConveyorBelt" parent="." unique_id=703128285 instance=ExtResource("1_386oa")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+belt_radius = 7.0

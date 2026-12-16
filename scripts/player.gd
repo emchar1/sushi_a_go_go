@@ -3,8 +3,6 @@ class_name Player
 
 # PROPERTIES
 
-signal did_bump_into_wall
-
 @export var speed: float = 5.0
 @export var rot_speed: float = 20.0
 
@@ -63,11 +61,3 @@ func _read_movement(delta: float) -> void:
 	# Player Movement
 	velocity.x = move_dir.x * speed
 	velocity.z = move_dir.y * speed
-	
-
-
-# SIGNAL CALLBACK FUNCTIONS
-
-func _on_body_collider_body_entered(body: Node3D) -> void:
-	if body.is_in_group("conveyor_belt"):
-		did_bump_into_wall.emit()
