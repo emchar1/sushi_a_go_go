@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://bgp3nksybwl4u"]
+
+[ext_resource type="Script" uid="uid://crmqv1swnx6ki" path="res://scripts/timer_hud.gd" id="1_nu8pn"]
+
+[sub_resource type="Gradient" id="Gradient_qmiwv"]
+offsets = PackedFloat32Array(0.49722221, 1)
+colors = PackedColorArray(0.7137255, 0.7137255, 0.7137255, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_lb7rc"]
+gradient = SubResource("Gradient_qmiwv")
+width = 300
+height = 60
+fill_from = Vector2(0, 1)
+
+[sub_resource type="Gradient" id="Gradient_nu8pn"]
+offsets = PackedFloat32Array(1)
+colors = PackedColorArray(0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_jpsmn"]
+gradient = SubResource("Gradient_nu8pn")
+width = 280
+height = 40
+
+[sub_resource type="Gradient" id="Gradient_y8pur"]
+offsets = PackedFloat32Array(1)
+colors = PackedColorArray(0, 1, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_2lmhc"]
+gradient = SubResource("Gradient_y8pur")
+width = 280
+height = 40
+
+[node name="TimerHud" type="Node2D" unique_id=1395307596]
+script = ExtResource("1_nu8pn")
+
+[node name="Control" type="Control" parent="." unique_id=1446192028]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Border" type="TextureRect" parent="Control" unique_id=275058566]
+layout_mode = 0
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 290.0
+offset_bottom = 50.0
+texture = SubResource("GradientTexture2D_lb7rc")
+
+[node name="Background" type="TextureRect" parent="Control" unique_id=234679152]
+layout_mode = 1
+offset_right = 280.0
+offset_bottom = 40.0
+texture = SubResource("GradientTexture2D_jpsmn")
+
+[node name="Bar" type="TextureRect" parent="Control" unique_id=1817649174]
+layout_mode = 0
+offset_right = 280.0
+offset_bottom = 40.0
+texture = SubResource("GradientTexture2D_2lmhc")
+
+[node name="Timer" type="Timer" parent="." unique_id=1041543214]
+wait_time = 0.5
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

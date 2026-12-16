@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ng6smk6c1vu3"]
 
 [ext_resource type="Script" uid="uid://da3vonevtucth" path="res://scripts/plate.gd" id="1_u60wi"]
+[ext_resource type="PackedScene" uid="uid://bgp3nksybwl4u" path="res://scenes/timer_hud.tscn" id="2_2x0a8"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jpsmn"]
 
@@ -33,5 +34,8 @@ collision_layer = 4
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="BeltDetector" unique_id=1222162744]
 shape = SubResource("CylinderShape3D_u3pco")
+
+[node name="TimerHud" parent="." unique_id=1395307596 instance=ExtResource("2_2x0a8")]
+bar_scale = 0.15
 
 [connection signal="body_entered" from="BeltDetector" to="." method="_on_belt_detector_body_entered"]
