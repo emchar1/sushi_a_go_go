@@ -8,8 +8,8 @@ render_priority = 0
 shader = ExtResource("2_fy46w")
 shader_parameter/speed = 0.3
 shader_parameter/frequency = 6.0
-shader_parameter/pattern_color = Color(0.61597663, 0.7969943, 0.99999934, 1)
-shader_parameter/background_color = Color(0.80784315, 0.8980392, 1, 1)
+shader_parameter/pattern_color = Color(0.65882355, 0.8156863, 1, 1)
+shader_parameter/background_color = Color(0.8156863, 0.89411765, 1, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_u3pco"]
 material = SubResource("ShaderMaterial_fy46w")
