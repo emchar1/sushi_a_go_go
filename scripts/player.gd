@@ -6,10 +6,6 @@ class_name Player
 
 # FUNCTIONS
 
-func _ready() -> void:
-	pass
-
-
 func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
 	_read_input()

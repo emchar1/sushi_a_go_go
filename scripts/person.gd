@@ -7,6 +7,12 @@ class_name Person
 @export var rot_speed: float = 20.0
 @export var sway_speed: float = 15.0
 @export var sway_max: float = 0.15
+@export var body_color: Color = Color("ffc080")
+
+@onready var body_mesh = $Body/BodyMesh
+@onready var nose_mesh = $Body/Face/Nose
+@onready var eyebrow_left_mesh = $Body/Face/LeftEye/Eyebrow
+@onready var eyebrow_right_mesh = $Body/Face/RightEye/Eyebrow
 
 var move_dir: Vector2
 var sway_time: float = 0.0
@@ -15,12 +21,27 @@ var sway_time: float = 0.0
 # FUNCTIONS
 
 func _ready() -> void:
-	pass
+	_set_body_color()
 
 
 func _physics_process(delta: float) -> void:
 	_read_movement(delta)
 	move_and_slide()
+
+
+func _set_body_color() -> void:
+	var material_body := StandardMaterial3D.new()
+	var material_nose := StandardMaterial3D.new()
+	var material_brows := StandardMaterial3D.new()
+	
+	material_body.albedo_color = body_color
+	material_nose.albedo_color = body_color.darkened(0.15)
+	material_brows.albedo_color = body_color.darkened(0.55)
+	
+	body_mesh.set_surface_override_material(0, material_body)
+	nose_mesh.set_surface_override_material(0, material_nose)
+	eyebrow_left_mesh.set_surface_override_material(0, material_brows)
+	eyebrow_right_mesh.set_surface_override_material(0, material_brows)
 
 
 func _read_movement(delta: float) -> void:

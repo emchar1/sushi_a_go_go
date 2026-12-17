@@ -35,6 +35,8 @@ transform = Transform3D(1, 0, 0, 0, 0.46947157, 0.8829475, 0, -0.8829475, 0.4694
 
 [node name="Player" parent="." unique_id=1375324655 instance=ExtResource("3_sugp2")]
 transform = Transform3D(-1, 0, -8.742277e-08, 0, 0.99999994, 0, 8.742278e-08, 0, -0.99999994, 0, 2, 2)
+sway_speed = 20.0
+body_color = Color(1, 0.5647059, 0.5019608, 1)
 
 [node name="Plate" parent="." unique_id=450191735 instance=ExtResource("5_tbgi4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 2, 0)

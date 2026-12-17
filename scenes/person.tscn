@@ -7,11 +7,11 @@
 [sub_resource type="CylinderMesh" id="CylinderMesh_jpsmn"]
 material = SubResource("StandardMaterial3D_2lmhc")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jpsmn"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qp3ji"]
 albedo_color = Color(1, 0.7529412, 0.5019608, 1)
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_u3pco"]
-material = SubResource("StandardMaterial3D_jpsmn")
+material = SubResource("StandardMaterial3D_qp3ji")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4tab5"]
 albedo_color = Color(0.34509805, 0.17254902, 0, 1)
