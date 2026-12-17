@@ -1,0 +1,128 @@
+[gd_scene format=3 uid="uid://burqsj4tdmf7h"]
+
+[ext_resource type="Script" uid="uid://b1r7hsokqkvo" path="res://scripts/sushi.gd" id="1_sqiaq"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_47650"]
+albedo_color = Color(1, 0.4, 0.44313726, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_u3pco"]
+material = SubResource("StandardMaterial3D_47650")
+top_radius = 0.1
+bottom_radius = 0.1
+height = 0.26
+radial_segments = 4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4tab5"]
+albedo_color = Color(0.40784314, 0, 0.40784314, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_jpsmn"]
+material = SubResource("StandardMaterial3D_4tab5")
+top_radius = 0.1
+bottom_radius = 0.1
+height = 0.26
+radial_segments = 4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p18sa"]
+albedo_color = Color(0.30980393, 0.63529414, 0, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2lmhc"]
+material = SubResource("StandardMaterial3D_p18sa")
+top_radius = 0.05
+bottom_radius = 0.05
+height = 0.26
+radial_segments = 4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2lmhc"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_lb7rc"]
+material = SubResource("StandardMaterial3D_2lmhc")
+top_radius = 0.25
+bottom_radius = 0.25
+height = 0.25
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jpsmn"]
+albedo_color = Color(0, 0.13333334, 0, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ujmp0"]
+material = SubResource("StandardMaterial3D_jpsmn")
+top_radius = 0.26
+bottom_radius = 0.26
+height = 0.24
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_n4x87"]
+height = 0.5
+
+[node name="Sushi" type="RigidBody3D" unique_id=1245069152]
+collision_layer = 8
+collision_mask = 5
+script = ExtResource("1_sqiaq")
+
+[node name="Salmon" type="Node3D" parent="." unique_id=274223802]
+visible = false
+
+[node name="Fish" type="MeshInstance3D" parent="Salmon" unique_id=1883759476]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06762347, 0, 0.043393493)
+mesh = SubResource("CylinderMesh_u3pco")
+
+[node name="Fish2" type="MeshInstance3D" parent="Salmon" unique_id=1767632950]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06694695, 0, -0.0418635)
+mesh = SubResource("CylinderMesh_u3pco")
+
+[node name="Tuna" type="Node3D" parent="." unique_id=1815701083]
+visible = false
+
+[node name="Fish" type="MeshInstance3D" parent="Tuna" unique_id=601744063]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05055377, 0, 0.06138867)
+mesh = SubResource("CylinderMesh_jpsmn")
+
+[node name="Fish2" type="MeshInstance3D" parent="Tuna" unique_id=719738969]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.038277954, 0, -0.06934148)
+mesh = SubResource("CylinderMesh_jpsmn")
+
+[node name="Veggie" type="Node3D" parent="." unique_id=666533209]
+visible = false
+
+[node name="Veggie" type="MeshInstance3D" parent="Veggie" unique_id=2096049182]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.013817787, 0, -0.01941812)
+mesh = SubResource("CylinderMesh_2lmhc")
+
+[node name="Veggie2" type="MeshInstance3D" parent="Veggie" unique_id=1339245155]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06643391, 0, -0.053286195)
+mesh = SubResource("CylinderMesh_2lmhc")
+
+[node name="Veggie3" type="MeshInstance3D" parent="Veggie" unique_id=404724719]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.04453957, 0, 0.036891878)
+mesh = SubResource("CylinderMesh_2lmhc")
+
+[node name="Veggie4" type="MeshInstance3D" parent="Veggie" unique_id=149168022]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05216694, 0, 0.051360786)
+mesh = SubResource("CylinderMesh_2lmhc")
+
+[node name="Veggie5" type="MeshInstance3D" parent="Veggie" unique_id=1714869174]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0031411648, 0, 0.1091308)
+mesh = SubResource("CylinderMesh_2lmhc")
+
+[node name="Veggie6" type="MeshInstance3D" parent="Veggie" unique_id=1030090293]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12212449, 0, 0.0024790168)
+mesh = SubResource("CylinderMesh_2lmhc")
+
+[node name="Veggie7" type="MeshInstance3D" parent="Veggie" unique_id=415994342]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.009719372, 0, -0.10975492)
+mesh = SubResource("CylinderMesh_2lmhc")
+
+[node name="Veggie8" type="MeshInstance3D" parent="Veggie" unique_id=629371922]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.070690155, 0, -0.07357824)
+mesh = SubResource("CylinderMesh_2lmhc")
+
+[node name="Veggie9" type="MeshInstance3D" parent="Veggie" unique_id=1090639627]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11486745, 0, -0.0052145123)
+mesh = SubResource("CylinderMesh_2lmhc")
+
+[node name="Rice" type="MeshInstance3D" parent="." unique_id=1458131201]
+mesh = SubResource("CylinderMesh_lb7rc")
+
+[node name="Nori" type="MeshInstance3D" parent="." unique_id=1813058279]
+mesh = SubResource("CylinderMesh_ujmp0")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=188490734]
+shape = SubResource("CylinderShape3D_n4x87")
