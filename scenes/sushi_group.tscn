@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://cp1oxbvv8prii"]
+
+[ext_resource type="Script" uid="uid://cj1j23loiu6vc" path="res://scripts/sushi_group.gd" id="1_n28wr"]
+[ext_resource type="PackedScene" uid="uid://burqsj4tdmf7h" path="res://scenes/sushi.tscn" id="2_pad7i"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_u3pco"]
+height = 0.5
+radius = 1.0
+
+[node name="SushiGroup" type="RigidBody3D" unique_id=1521017421]
+collision_layer = 8
+collision_mask = 5
+script = ExtResource("1_n28wr")
+
+[node name="Salmon" type="Node3D" parent="." unique_id=1671107274]
+visible = false
+
+[node name="Sushi" parent="Salmon" unique_id=1245069152 instance=ExtResource("2_pad7i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 0, 0)
+
+[node name="Sushi2" parent="Salmon" unique_id=2096755230 instance=ExtResource("2_pad7i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0, 0)
+
+[node name="Tuna" type="Node3D" parent="." unique_id=1867609179]
+visible = false
+
+[node name="Sushi" parent="Tuna" unique_id=671716013 instance=ExtResource("2_pad7i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.25)
+type = 1
+
+[node name="Sushi2" parent="Tuna" unique_id=861514194 instance=ExtResource("2_pad7i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.25)
+type = 1
+
+[node name="Veggie" type="Node3D" parent="." unique_id=2053136564]
+visible = false
+
+[node name="Sushi" parent="Veggie" unique_id=383008980 instance=ExtResource("2_pad7i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.125, 0, -0.25)
+type = 2
+
+[node name="Sushi2" parent="Veggie" unique_id=1254842731 instance=ExtResource("2_pad7i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.125, 0, -0.25)
+type = 2
+
+[node name="Sushi3" parent="Veggie" unique_id=1587103929 instance=ExtResource("2_pad7i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.125, 0, 0)
+type = 2
+
+[node name="Sushi4" parent="Veggie" unique_id=669247532 instance=ExtResource("2_pad7i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.125, 0, 0)
+type = 2
+
+[node name="Sushi5" parent="Veggie" unique_id=232409061 instance=ExtResource("2_pad7i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.125, 0, 0.25)
+type = 2
+
+[node name="Sushi6" parent="Veggie" unique_id=1936888128 instance=ExtResource("2_pad7i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.125, 0, 0.25)
+type = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2096570510]
+shape = SubResource("CylinderShape3D_u3pco")
