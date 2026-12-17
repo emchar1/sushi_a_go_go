@@ -15,7 +15,7 @@ void fragment() {
 	float x = fract(uv.x * frequency);
 	
 	// Chevron shape
-	float diagonal = abs(fract(uv.x * frequency + uv.y * 0.5) - 0.5);
+	float diagonal = abs(fract(uv.x * frequency) - 0.5);
 	
 	float chevron = step(diagonal, 0.15);
 	

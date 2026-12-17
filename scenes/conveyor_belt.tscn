@@ -3,17 +3,13 @@
 [ext_resource type="Script" uid="uid://tep6wjvuhhxt" path="res://scripts/conveyor_belt.gd" id="1_65uwv"]
 [ext_resource type="Shader" uid="uid://m2n0fci6ru28" path="res://shaders/conveyor_belt.gdshader" id="2_fy46w"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_fy46w"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_u3pco"]
 render_priority = 0
 shader = ExtResource("2_fy46w")
 shader_parameter/speed = 0.3
 shader_parameter/frequency = 6.0
 shader_parameter/pattern_color = Color(0.65882355, 0.8156863, 1, 1)
 shader_parameter/background_color = Color(0.8156863, 0.89411765, 1, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_u3pco"]
-material = SubResource("ShaderMaterial_fy46w")
-size = Vector3(6.6, 0.1, 2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_lb7rc"]
 size = Vector3(6.6, 2, 2)
@@ -25,37 +21,53 @@ script = ExtResource("1_65uwv")
 [node name="BeltNodes" type="Node3D" parent="." unique_id=56746164]
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0, 4.7683716e-07)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="BeltNodes" unique_id=1533001024]
-transform = Transform3D(0.999994, 0, 0, 0, 1, 0, 0, 0, 0.999994, 0, 0, 7)
-mesh = SubResource("BoxMesh_u3pco")
+[node name="CSGPolygon3D" type="CSGPolygon3D" parent="BeltNodes" unique_id=367925513]
+transform = Transform3D(0.999994, 0, 0, 0, -4.371139e-08, -0.999994, 0, 1, -4.3711125e-08, 0, 0, 7)
+polygon = PackedVector2Array(-2.49, -1, 2.49, -1, 3.32, 1, -3.32, 1)
+depth = 0.1
+material = SubResource("ShaderMaterial_u3pco")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="BeltNodes" unique_id=1145072099]
-transform = Transform3D(0.70710254, 0, 0.70710254, 0, 1, 0, -0.70710254, 0, 0.70710254, 4.95, 0.01, 4.95)
-mesh = SubResource("BoxMesh_u3pco")
+[node name="CSGPolygon3D2" type="CSGPolygon3D" parent="BeltNodes" unique_id=1586765988]
+transform = Transform3D(0.70710254, 0.70710677, -3.0908435e-08, 0, -4.371139e-08, -0.999994, -0.70710254, 0.70710677, -3.0908435e-08, 4.95, 0, 4.95)
+polygon = PackedVector2Array(-2.49, -1, 2.49, -1, 3.32, 1, -3.32, 1)
+depth = 0.1
+material = SubResource("ShaderMaterial_u3pco")
 
-[node name="MeshInstance3D3" type="MeshInstance3D" parent="BeltNodes" unique_id=1316214270]
-transform = Transform3D(-4.3711125e-08, 0, 0.999994, 0, 1, 0, -0.999994, 0, -4.3711125e-08, 7, 0.02, 0)
-mesh = SubResource("BoxMesh_u3pco")
+[node name="CSGPolygon3D3" type="CSGPolygon3D" parent="BeltNodes" unique_id=1936506947]
+transform = Transform3D(-4.3711125e-08, 0.99999994, -4.3711125e-08, 0, -4.3711385e-08, -0.999994, -0.999994, -4.3711385e-08, 1.910674e-15, 7, 0, 0)
+polygon = PackedVector2Array(-2.49, -1, 2.49, -1, 3.32, 1, -3.32, 1)
+depth = 0.1
+material = SubResource("ShaderMaterial_u3pco")
 
-[node name="MeshInstance3D4" type="MeshInstance3D" parent="BeltNodes" unique_id=810163138]
-transform = Transform3D(-0.70710254, 0, 0.70710254, 0, 1, 0, -0.70710254, 0, -0.70710254, 4.95, 0.03, -4.95)
-mesh = SubResource("BoxMesh_u3pco")
+[node name="CSGPolygon3D4" type="CSGPolygon3D" parent="BeltNodes" unique_id=1337483420]
+transform = Transform3D(-0.70710254, 0.7071067, -3.0908435e-08, 0, -4.3711385e-08, -0.999994, -0.70710254, -0.7071067, 3.0908435e-08, 4.95, 0, -4.95)
+polygon = PackedVector2Array(-2.49, -1, 2.49, -1, 3.32, 1, -3.32, 1)
+depth = 0.1
+material = SubResource("ShaderMaterial_u3pco")
 
-[node name="MeshInstance3D5" type="MeshInstance3D" parent="BeltNodes" unique_id=15151160]
-transform = Transform3D(-0.999994, 0, -8.742225e-08, 0, 1, 0, 8.742225e-08, 0, -0.999994, 0, 0.04, -7)
-mesh = SubResource("BoxMesh_u3pco")
+[node name="CSGPolygon3D5" type="CSGPolygon3D" parent="BeltNodes" unique_id=1172869703]
+transform = Transform3D(-0.999994, -8.742277e-08, 3.821348e-15, 0, -4.3711385e-08, -0.999994, 8.742225e-08, -0.9999999, 4.3711125e-08, 0, 0, -7)
+polygon = PackedVector2Array(-2.49, -1, 2.49, -1, 3.32, 1, -3.32, 1)
+depth = 0.1
+material = SubResource("ShaderMaterial_u3pco")
 
-[node name="MeshInstance3D6" type="MeshInstance3D" parent="BeltNodes" unique_id=1800538215]
-transform = Transform3D(-0.70710254, 0, -0.70710254, 0, 1, 0, 0.70710254, 0, -0.70710254, -4.95, 0.05, -4.95)
-mesh = SubResource("BoxMesh_u3pco")
+[node name="CSGPolygon3D6" type="CSGPolygon3D" parent="BeltNodes" unique_id=1718026740]
+transform = Transform3D(-0.70710254, -0.7071067, 3.0908435e-08, 0, -4.3711385e-08, -0.999994, 0.70710254, -0.7071067, 3.0908435e-08, -4.95, 0, -4.95)
+polygon = PackedVector2Array(-2.49, -1, 2.49, -1, 3.32, 1, -3.32, 1)
+depth = 0.1
+material = SubResource("ShaderMaterial_u3pco")
 
-[node name="MeshInstance3D7" type="MeshInstance3D" parent="BeltNodes" unique_id=1382742086]
-transform = Transform3D(-4.3711125e-08, 0, -0.999994, 0, 1, 0, 0.999994, 0, -4.3711125e-08, -7, 0.06, 0)
-mesh = SubResource("BoxMesh_u3pco")
+[node name="CSGPolygon3D7" type="CSGPolygon3D" parent="BeltNodes" unique_id=1352097766]
+transform = Transform3D(-4.3711125e-08, -0.9999999, 4.3711125e-08, 0, -4.3711385e-08, -0.999994, 0.999994, -4.3711385e-08, 1.910674e-15, -7, 0, 0)
+polygon = PackedVector2Array(-2.49, -1, 2.49, -1, 3.32, 1, -3.32, 1)
+depth = 0.1
+material = SubResource("ShaderMaterial_u3pco")
 
-[node name="MeshInstance3D8" type="MeshInstance3D" parent="BeltNodes" unique_id=845890610]
-transform = Transform3D(0.70710254, 0, -0.70710254, 0, 1, 0, 0.70710254, 0, 0.70710254, -4.95, 0.07, 4.95)
-mesh = SubResource("BoxMesh_u3pco")
+[node name="CSGPolygon3D8" type="CSGPolygon3D" parent="BeltNodes" unique_id=926221812]
+transform = Transform3D(0.70710254, -0.7071067, 3.0908435e-08, 0, -4.3711385e-08, -0.999994, 0.70710254, 0.7071067, -3.0908435e-08, -4.95, 0, 4.95)
+polygon = PackedVector2Array(-2.49, -1, 2.49, -1, 3.32, 1, -3.32, 1)
+depth = 0.1
+material = SubResource("ShaderMaterial_u3pco")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1079667808]
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0, 7)
