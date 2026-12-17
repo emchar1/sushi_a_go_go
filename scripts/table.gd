@@ -33,7 +33,7 @@ func _on_player_detector_body_entered(body: Node3D) -> void:
 		print("Player detected!")
 
 
-func _on_sushi_detector_body_entered(body: Node3D) -> void:
+func _on_plate_detector_body_entered(body: Node3D) -> void:
 	if body.is_in_group("plate"):
 		if has_plate:
 			return

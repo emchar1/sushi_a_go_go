@@ -65,7 +65,8 @@ action_cancel={
 
 3d_physics/layer_1="World"
 3d_physics/layer_2="Player"
-3d_physics/layer_3="Sushi"
+3d_physics/layer_3="Plate"
+3d_physics/layer_4="Sushi"
 
 [physics]
 
