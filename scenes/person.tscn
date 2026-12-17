@@ -1,0 +1,126 @@
+[gd_scene format=3 uid="uid://b2gxsk6lxkabf"]
+
+[ext_resource type="Script" uid="uid://dvknwr62123w3" path="res://scripts/person.gd" id="1_c62xm"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2lmhc"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_jpsmn"]
+material = SubResource("StandardMaterial3D_2lmhc")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jpsmn"]
+albedo_color = Color(1, 0.7529412, 0.5019608, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_u3pco"]
+material = SubResource("StandardMaterial3D_jpsmn")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4tab5"]
+albedo_color = Color(0.34509805, 0.17254902, 0, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_jpsmn"]
+material = SubResource("StandardMaterial3D_4tab5")
+radius = 0.08
+height = 0.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0oncu"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_lb7rc"]
+material = SubResource("StandardMaterial3D_0oncu")
+radius = 0.1
+height = 0.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_47650"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_u3pco"]
+material = SubResource("StandardMaterial3D_47650")
+radius = 0.1
+height = 0.2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n4x87"]
+albedo_color = Color(1, 0.5647059, 0.5019608, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_2lmhc"]
+material = SubResource("StandardMaterial3D_n4x87")
+radius = 0.2
+height = 0.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8tyvm"]
+albedo_color = Color(1, 0.2509804, 0.36078432, 1)
+
+[sub_resource type="TorusMesh" id="TorusMesh_u3pco"]
+material = SubResource("StandardMaterial3D_8tyvm")
+inner_radius = 0.08
+outer_radius = 0.2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ux1qv"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_lb7rc"]
+material = SubResource("StandardMaterial3D_ux1qv")
+top_radius = 0.08
+bottom_radius = 0.08
+height = 0.02
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_u3pco"]
+
+[node name="Person" type="CharacterBody3D" unique_id=1375324655]
+collision_layer = 2
+script = ExtResource("1_c62xm")
+
+[node name="Body" type="Node3D" parent="." unique_id=800247830]
+transform = Transform3D(1, 0, 0, 0, 0.92718387, -0.37460658, 0, 0.37460658, 0.92718387, 0, 0, 0)
+
+[node name="Accessory" type="MeshInstance3D" parent="Body" unique_id=386092676]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+mesh = SubResource("CylinderMesh_jpsmn")
+
+[node name="BodyMesh" type="MeshInstance3D" parent="Body" unique_id=84397011]
+mesh = SubResource("CapsuleMesh_u3pco")
+
+[node name="Face" type="Node3D" parent="Body" unique_id=206315228]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, -0.5)
+
+[node name="LeftEye" type="Node3D" parent="Body/Face" unique_id=1304437202]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 0, 0)
+
+[node name="Eyebrow" type="MeshInstance3D" parent="Body/Face/LeftEye" unique_id=715227015]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0.3, 0)
+mesh = SubResource("CapsuleMesh_jpsmn")
+
+[node name="Eye" type="MeshInstance3D" parent="Body/Face/LeftEye" unique_id=660405640]
+mesh = SubResource("CapsuleMesh_lb7rc")
+
+[node name="Pupil" type="MeshInstance3D" parent="Body/Face/LeftEye" unique_id=71820814]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.1)
+mesh = SubResource("SphereMesh_u3pco")
+
+[node name="RightEye" type="Node3D" parent="Body/Face" unique_id=1051592567]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0, 0)
+
+[node name="Eyebrow" type="MeshInstance3D" parent="Body/Face/RightEye" unique_id=758976220]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0.3, 0)
+mesh = SubResource("CapsuleMesh_jpsmn")
+
+[node name="Eye" type="MeshInstance3D" parent="Body/Face/RightEye" unique_id=1777558071]
+mesh = SubResource("CapsuleMesh_lb7rc")
+
+[node name="Pupil" type="MeshInstance3D" parent="Body/Face/RightEye" unique_id=656103972]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.1)
+mesh = SubResource("SphereMesh_u3pco")
+
+[node name="Nose" type="MeshInstance3D" parent="Body/Face" unique_id=1112781848]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+mesh = SubResource("CapsuleMesh_2lmhc")
+
+[node name="Mouth" type="Node3D" parent="Body/Face" unique_id=318119490]
+
+[node name="Lips" type="MeshInstance3D" parent="Body/Face/Mouth" unique_id=1505124638]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.7, 0)
+mesh = SubResource("TorusMesh_u3pco")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Body/Face/Mouth" unique_id=392022984]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.7, 0)
+mesh = SubResource("CylinderMesh_lb7rc")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=367003114]
+shape = SubResource("CapsuleShape3D_u3pco")

@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://cfam81uk4tt66" path="res://scenes/player.tscn" id="3_sugp2"]
 [ext_resource type="PackedScene" uid="uid://dmlnqdmj6jnhm" path="res://scenes/level_scene.tscn" id="4_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://ng6smk6c1vu3" path="res://scenes/plate.tscn" id="5_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://cp1oxbvv8prii" path="res://scenes/sushi_group.tscn" id="6_tefeu"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_b0a42"]
 ground_bottom_color = Color(0, 0, 0, 1)
@@ -32,17 +33,15 @@ transform = Transform3D(1, 0, 0, 0, 0.46947157, 0.8829475, 0, -0.8829475, 0.4694
 
 [node name="LevelScene" parent="." unique_id=866000741 instance=ExtResource("4_jyhfs")]
 
-[node name="Player" parent="." unique_id=2042798181 instance=ExtResource("3_sugp2")]
-transform = Transform3D(-1, -2.5997338e-08, -8.346784e-08, 0, 0.9547608, -0.29737487, 8.742278e-08, -0.29737487, -0.9547608, 0, 2, 2.259469)
+[node name="Player" parent="." unique_id=1375324655 instance=ExtResource("3_sugp2")]
+transform = Transform3D(-1, 0, -8.742277e-08, 0, 0.99999994, 0, 8.742278e-08, 0, -0.99999994, 0, 2, 2)
 
 [node name="Plate" parent="." unique_id=450191735 instance=ExtResource("5_tbgi4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 10, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 2, 0)
 
-[node name="Plate2" parent="." unique_id=242570160 instance=ExtResource("5_tbgi4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 20, 0)
+[node name="SushiGroup" parent="Plate" unique_id=1521017421 instance=ExtResource("6_tefeu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+type = 1
 
-[node name="Plate3" parent="." unique_id=496536510 instance=ExtResource("5_tbgi4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 40, 0)
-
-[node name="Plate4" parent="." unique_id=2048650958 instance=ExtResource("5_tbgi4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 80, 0)
+[node name="SushiGroup2" parent="Plate" unique_id=838078963 instance=ExtResource("6_tefeu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
