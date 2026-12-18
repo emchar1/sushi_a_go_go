@@ -9,7 +9,10 @@ enum Location {
 
 signal did_finish_eating(plate: Plate)
 
+@onready var sushi_node = $Sushi
 @onready var timer_hud = $TimerHud
+
+const SUSHI_GROUP_SCENE = preload("res://scenes/sushi_group.tscn")
 
 var move_dir: float
 var location: Location = Location.NONE
@@ -21,6 +24,16 @@ var belt_angle: float
 
 var eat_speed: float = 5.0
 var eat_timer: float = 0.0
+
+var has_sushi: bool:
+	get:
+		var sushi_count: int = 0
+		
+		for node in sushi_node.get_children():
+			if node is SushiGroup:
+				sushi_count += 1
+		
+		return sushi_count > 0
 
 
 # FUNCTIONS
@@ -49,6 +62,9 @@ func _eat_sushi(delta: float) -> void:
 		did_finish_eating.emit(self)
 		eat_timer = 0.0
 		location = Location.BELT
+		
+		for node in sushi_node.get_children():
+			node.queue_free()
 
 
 func _move_on_belt(delta: float) -> void:
@@ -58,6 +74,14 @@ func _move_on_belt(delta: float) -> void:
 	belt_angle += belt_speed * delta
 	global_position.x = belt_center.x + cos(belt_angle) * belt_radius
 	global_position.z = belt_center.z + sin(belt_angle) * belt_radius
+
+
+func add_sushi(sushi_type: SushiGroup.Type) -> void:
+	var sushi_group = SUSHI_GROUP_SCENE.instantiate()
+	sushi_group.position.y = 0.5
+	sushi_group.type = sushi_type
+	
+	sushi_node.add_child(sushi_group)
 
 
 # SIGNAL CALLBACK FUNCTIONS

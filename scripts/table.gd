@@ -41,6 +41,9 @@ func _on_plate_detector_body_entered(body: Node3D) -> void:
 		var plate = body as Plate
 		
 		if plate:
+			if not plate.has_sushi:
+				return
+			
 			if not plate.did_finish_eating.is_connected(_put_plate_back_on_belt):
 				plate.did_finish_eating.connect(_put_plate_back_on_belt)
 			
