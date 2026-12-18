@@ -2,7 +2,11 @@
 
 [ext_resource type="Script" uid="uid://csghqsm87mia" path="res://scripts/table.gd" id="1_02ppr"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tefeu"]
+albedo_color = Color(0, 0, 1, 1)
+
 [sub_resource type="CylinderMesh" id="CylinderMesh_u3pco"]
+material = SubResource("StandardMaterial3D_tefeu")
 top_radius = 1.5
 height = 1.0
 
