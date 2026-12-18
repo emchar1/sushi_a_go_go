@@ -9,11 +9,20 @@ enum Type {
 
 @export var type: Type
 @onready var marker = $Marker3D
+@onready var csg_polygon = $CSGPolygon3D
 
 var stack_count: int = 0
 
 
 # FUNCTIONS
+
+func _ready() -> void:
+	match type:
+		Type.ENTRY:
+			csg_polygon.material.albedo_color = Color("008686")
+		Type.EXIT:
+			csg_polygon.material.albedo_color = Color("ff8686")
+
 
 func stack_plate(plate: Plate) -> void:
 	var tween = create_tween()

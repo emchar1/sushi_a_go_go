@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bjbbvnvhc3g46" path="res://scripts/belt_entry_exit.gd" id="1_1qs6n"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_41uit"]
+resource_local_to_scene = true
 albedo_color = Color(0, 0.5254902, 0.5254902, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1qs6n"]
