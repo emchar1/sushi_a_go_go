@@ -4,7 +4,6 @@
 [ext_resource type="PackedScene" uid="uid://dtl8dv746mrep" path="res://scenes/camera_controller.tscn" id="1_o5qli"]
 [ext_resource type="PackedScene" uid="uid://cfam81uk4tt66" path="res://scenes/player.tscn" id="3_sugp2"]
 [ext_resource type="PackedScene" uid="uid://dmlnqdmj6jnhm" path="res://scenes/level_scene.tscn" id="4_jyhfs"]
-[ext_resource type="PackedScene" uid="uid://ng6smk6c1vu3" path="res://scenes/plate.tscn" id="5_tbgi4"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_b0a42"]
 ground_bottom_color = Color(0, 0, 0, 1)
@@ -36,6 +35,3 @@ transform = Transform3D(1, 0, 0, 0, 0.46947157, 0.8829475, 0, -0.8829475, 0.4694
 transform = Transform3D(-1, 0, -8.742277e-08, 0, 0.99999994, 0, 8.742278e-08, 0, -0.99999994, 0, 2, 2)
 sway_speed = 20.0
 body_color = Color(1, 0.5647059, 0.5019608, 1)
-
-[node name="Plate" parent="." unique_id=450191735 instance=ExtResource("5_tbgi4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 2, 0)

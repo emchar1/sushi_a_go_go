@@ -4,7 +4,7 @@ class_name Plate
 # PROPERTIES
 
 enum Location {
-	TABLE, BELT, NONE
+	TABLE, BELT, ENTRY, EXIT, NONE
 }
 
 signal did_finish_eating(plate: Plate)
@@ -87,7 +87,21 @@ func add_sushi(sushi_type: SushiGroup.Type) -> void:
 # SIGNAL CALLBACK FUNCTIONS
 
 func _on_belt_detector_body_entered(body: Node3D) -> void:
-	if body.is_in_group("conveyor_belt"):
+	if body.is_in_group("belt_entry_exit"):
+		var entry_exit = body as BeltEntryExit
+		
+		if not entry_exit:
+			return
+		
+		if entry_exit.type == BeltEntryExit.Type.ENTRY:
+			location = Location.ENTRY
+		elif entry_exit.type == BeltEntryExit.Type.EXIT:
+			if has_sushi:
+				return
+			
+			location = Location.EXIT
+			entry_exit.stack_plate(self)
+	elif body.is_in_group("conveyor_belt"):
 		var conveyor_belt = body as ConveyorBelt
 		
 		if conveyor_belt:

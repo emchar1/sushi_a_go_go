@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://rotnvo3tskdj" path="res://scenes/conveyor_belt.tscn" id="1_386oa"]
 [ext_resource type="PackedScene" uid="uid://cuqamgrmkdhv4" path="res://scenes/table.tscn" id="1_bl4ss"]
+[ext_resource type="PackedScene" uid="uid://beeceqb8a01ys" path="res://scenes/belt_entry_exit.tscn" id="3_a74lg"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jpsmn"]
 albedo_color = Color(0.5176471, 0, 0.20392157, 1)
@@ -19,10 +20,10 @@ albedo_color = Color(0.15127608, 0.15127608, 0.15127608, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_u3pco"]
 material = SubResource("StandardMaterial3D_bl4ss")
-size = Vector3(8, 1, 2)
+size = Vector3(6, 1, 2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_u3pco"]
-size = Vector3(8, 1, 2)
+size = Vector3(6, 1, 2)
 
 [node name="LevelScene" type="Node3D" unique_id=866000741]
 
@@ -35,6 +36,20 @@ mesh = SubResource("CylinderMesh_u3pco")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=162974720]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
 shape = SubResource("CylinderShape3D_2lmhc")
+
+[node name="SushiStation" type="StaticBody3D" parent="." unique_id=614391329]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="SushiStation" unique_id=2032397294]
+mesh = SubResource("BoxMesh_u3pco")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SushiStation" unique_id=1320011829]
+shape = SubResource("BoxShape3D_u3pco")
+
+[node name="ConveyorBelt" parent="." unique_id=703128285 instance=ExtResource("1_386oa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+belt_radius = 7.0
 
 [node name="Tables" type="Node3D" parent="." unique_id=1629914964]
 transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 0, 0, 0)
@@ -55,16 +70,6 @@ color = Color(0.5019608, 1, 0.5019608, 1)
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1.5, -10)
 color = Color(0.5019608, 1, 1, 1)
 
-[node name="SushiStation" type="StaticBody3D" parent="." unique_id=614391329]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
-collision_mask = 0
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="SushiStation" unique_id=2032397294]
-mesh = SubResource("BoxMesh_u3pco")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="SushiStation" unique_id=1320011829]
-shape = SubResource("BoxShape3D_u3pco")
-
-[node name="ConveyorBelt" parent="." unique_id=703128285 instance=ExtResource("1_386oa")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
-belt_radius = 7.0
+[node name="BeltEntryExit" parent="." unique_id=988154015 instance=ExtResource("3_a74lg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 1.5, 0)
+type = 1

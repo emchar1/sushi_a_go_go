@@ -12,7 +12,7 @@ shader_parameter/pattern_color = Color(0.65882355, 0.8156863, 1, 1)
 shader_parameter/background_color = Color(0.8156863, 0.89411765, 1, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_lb7rc"]
-size = Vector3(6.6, 2, 2)
+size = Vector3(6.6, 0.5, 2)
 
 [node name="ConveyorBelt" type="StaticBody3D" unique_id=703128285 groups=["conveyor_belt"]]
 collision_mask = 0
