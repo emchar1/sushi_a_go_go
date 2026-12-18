@@ -10,5 +10,4 @@ extends Node3D
 # FUNCTIONS
 
 func _ready() -> void:
-	plate.add_sushi(SushiGroup.Type.VEGGIE)
-	pass
+	plate.add_sushi(SushiGroup.Type.SALMON)
