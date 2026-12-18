@@ -3,5 +3,13 @@
 [ext_resource type="PackedScene" uid="uid://b2gxsk6lxkabf" path="res://scenes/person.tscn" id="1_3vyb7"]
 [ext_resource type="Script" uid="uid://cuxw1fohoaq8e" path="res://scripts/player.gd" id="2_g2els"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lb7rc"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_u3pco"]
+material = SubResource("StandardMaterial3D_lb7rc")
+
 [node name="Player" unique_id=1375324655 groups=["player"] instance=ExtResource("1_3vyb7")]
 script = ExtResource("2_g2els")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Body/Accessory" parent_id_path=PackedInt32Array(1725869519) index="0" unique_id=47546156]
+mesh = SubResource("CylinderMesh_u3pco")
