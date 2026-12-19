@@ -14,6 +14,9 @@ var carried_plate: Plate
 func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
 	_read_input()
+	
+	if carried_plate:
+		carried_plate.global_position = carry_marker.global_position
 
 
 func _read_input() -> void:
@@ -37,7 +40,8 @@ func _read_input() -> void:
 	)
 	
 	if confirm_dragged:
-		print("dragging....")
+		#print("Dragging...")
+		pass
 	
 	if confirm_pressed:
 		print("Confirm pressed")
