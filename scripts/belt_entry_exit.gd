@@ -19,9 +19,9 @@ var plates: Array[Plate] = []
 func _ready() -> void:
 	match type:
 		Type.ENTRY:
-			csg_polygon.material.albedo_color = Color("008686")
+			csg_polygon.material.albedo_color = Color("80ff00ff")
 		Type.EXIT:
-			csg_polygon.material.albedo_color = Color("ff8686")
+			csg_polygon.material.albedo_color = Color("ff0080ff")
 
 
 func stack_plate(plate: Plate) -> void:
