@@ -8,6 +8,9 @@
 [sub_resource type="CylinderMesh" id="CylinderMesh_u3pco"]
 material = SubResource("StandardMaterial3D_lb7rc")
 
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_u3pco"]
+radius = 2.0
+
 [node name="Player" unique_id=1375324655 groups=["player"] instance=ExtResource("1_3vyb7")]
 script = ExtResource("2_g2els")
 

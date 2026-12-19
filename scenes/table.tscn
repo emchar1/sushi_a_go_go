@@ -8,6 +8,7 @@ albedo_color = Color(0, 0.4392157, 1, 1)
 [sub_resource type="CylinderMesh" id="CylinderMesh_u3pco"]
 material = SubResource("StandardMaterial3D_tefeu")
 top_radius = 1.5
+bottom_radius = 1.0
 height = 1.0
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_u3pco"]

@@ -10,7 +10,7 @@ albedo_color = Color(0.5176471, 0, 0.20392157, 1)
 [sub_resource type="CylinderMesh" id="CylinderMesh_u3pco"]
 material = SubResource("StandardMaterial3D_jpsmn")
 top_radius = 12.0
-bottom_radius = 0.0
+bottom_radius = 11.0
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_2lmhc"]
 radius = 8.0
