@@ -17,14 +17,25 @@ bottom_radius = 11.0
 radius = 8.0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bl4ss"]
-albedo_color = Color(0.15127608, 0.15127608, 0.15127608, 1)
+albedo_color = Color(0.8666667, 0.2509804, 0.047058824, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_u3pco"]
 material = SubResource("StandardMaterial3D_bl4ss")
 size = Vector3(6, 1, 2)
 
+[sub_resource type="BoxMesh" id="BoxMesh_c8xsp"]
+material = SubResource("StandardMaterial3D_bl4ss")
+size = Vector3(2, 1, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fkwfp"]
+material = SubResource("StandardMaterial3D_bl4ss")
+size = Vector3(2, 1, 2)
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_u3pco"]
 size = Vector3(6, 1, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jpsmn"]
+size = Vector3(2, 1, 2)
 
 [node name="LevelScene" type="Node3D" unique_id=866000741]
 
@@ -39,14 +50,30 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
 shape = SubResource("CylinderShape3D_2lmhc")
 
 [node name="SushiStation" type="StaticBody3D" parent="." unique_id=614391329]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -1)
 collision_mask = 0
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="SushiStation" unique_id=2032397294]
 mesh = SubResource("BoxMesh_u3pco")
 
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="SushiStation" unique_id=289652312]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2)
+mesh = SubResource("BoxMesh_c8xsp")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="SushiStation" unique_id=196830513]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 2)
+mesh = SubResource("BoxMesh_fkwfp")
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SushiStation" unique_id=1320011829]
 shape = SubResource("BoxShape3D_u3pco")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="SushiStation" unique_id=1678908152]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2)
+shape = SubResource("BoxShape3D_jpsmn")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="SushiStation" unique_id=467135344]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 2)
+shape = SubResource("BoxShape3D_jpsmn")
 
 [node name="Marker3D" type="Marker3D" parent="SushiStation" unique_id=636347222]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.5, 0)
@@ -56,6 +83,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 
 [node name="Marker3D3" type="Marker3D" parent="SushiStation" unique_id=712223636]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.5, 0)
+
+[node name="Marker3D4" type="Marker3D" parent="SushiStation" unique_id=1720798465]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.5, 2)
+
+[node name="Marker3D5" type="Marker3D" parent="SushiStation" unique_id=1198222900]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.5, 2)
 
 [node name="ConveyorBelt" parent="." unique_id=703128285 instance=ExtResource("1_386oa")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)

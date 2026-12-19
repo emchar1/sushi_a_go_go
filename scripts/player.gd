@@ -62,6 +62,7 @@ func get_mouse_collision() -> Dictionary:
 	
 	# Get raycast
 	var query := PhysicsRayQueryParameters3D.create(origin, end)
+	
 	return get_world_3d().direct_space_state.intersect_ray(query)
 
 

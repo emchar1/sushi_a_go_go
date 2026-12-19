@@ -11,7 +11,7 @@ enum Type {
 @onready var marker = $Marker3D
 @onready var csg_polygon = $CSGPolygon3D
 
-var stack_count: int = 0
+var plates: Array[Plate] = []
 
 
 # FUNCTIONS
@@ -33,4 +33,11 @@ func stack_plate(plate: Plate) -> void:
 		0.25
 	)
 	
-	stack_count += 1
+	plates.append(plate)
+
+
+func get_plate() -> Plate:
+	if plates.is_empty():
+		return null
+	
+	return plates.pop_front()

@@ -7,7 +7,7 @@ resource_local_to_scene = true
 albedo_color = Color(0, 0.5254902, 0.5254902, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1qs6n"]
-size = Vector3(3, 0.5, 3)
+size = Vector3(4, 0.5, 3)
 
 [node name="BeltEntryExit" type="StaticBody3D" unique_id=988154015 groups=["belt_entry_exit"]]
 collision_mask = 0
