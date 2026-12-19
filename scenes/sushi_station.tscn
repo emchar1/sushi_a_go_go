@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://bd0sjjeg731nr"]
+
+[ext_resource type="Script" uid="uid://do0l2nlnsdu5v" path="res://scripts/sushi_station.gd" id="1_7rboj"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bl4ss"]
+albedo_color = Color(0.8666667, 0.2509804, 0.047058824, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4etiy"]
+material = SubResource("StandardMaterial3D_bl4ss")
+size = Vector3(6, 1, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bm6su"]
+material = SubResource("StandardMaterial3D_bl4ss")
+size = Vector3(2, 1, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_owfb5"]
+material = SubResource("StandardMaterial3D_bl4ss")
+size = Vector3(2, 1, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ub87s"]
+size = Vector3(6, 1, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_afq0m"]
+size = Vector3(2, 1, 2)
+
+[node name="SushiStation" type="StaticBody3D" unique_id=2141442362]
+collision_mask = 0
+script = ExtResource("1_7rboj")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=653595909]
+mesh = SubResource("BoxMesh_4etiy")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=591170327]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 2)
+mesh = SubResource("BoxMesh_bm6su")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=1151873193]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2)
+mesh = SubResource("BoxMesh_owfb5")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1126952966]
+shape = SubResource("BoxShape3D_ub87s")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=335361152]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 2)
+shape = SubResource("BoxShape3D_afq0m")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="." unique_id=1321882482]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2)
+shape = SubResource("BoxShape3D_afq0m")
+
+[node name="Markers" type="Node3D" parent="." unique_id=1799845058]
+
+[node name="Marker3D" type="Marker3D" parent="Markers" unique_id=258562881]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.5, 0)
+
+[node name="Marker3D2" type="Marker3D" parent="Markers" unique_id=2047344498]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+
+[node name="Marker3D3" type="Marker3D" parent="Markers" unique_id=1848591178]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.5, 0)
+
+[node name="Marker3D4" type="Marker3D" parent="Markers" unique_id=1101295536]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.5, 2)
+
+[node name="Marker3D5" type="Marker3D" parent="Markers" unique_id=600941358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.5, 2)
