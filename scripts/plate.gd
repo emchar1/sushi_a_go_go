@@ -4,7 +4,7 @@ class_name Plate
 # PROPERTIES
 
 enum Location {
-	TABLE, BELT, ENTRY, EXIT, NONE
+	TABLE, BELT, ENTRY, EXIT, PLAYER, NONE
 }
 
 signal did_finish_eating(plate: Plate)

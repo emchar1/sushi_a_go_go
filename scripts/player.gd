@@ -3,6 +3,11 @@ class_name Player
 
 # PROPERTIES
 
+@onready var carry_marker = $Marker3D
+
+var plate_within_range: bool = false
+var carried_plate: Plate
+
 
 # FUNCTIONS
 
@@ -39,3 +44,36 @@ func _read_input() -> void:
 	
 	if cancel_pressed:
 		print("Cancel pressed")
+
+
+func get_mouse_collision() -> Dictionary:
+	# Get camera and mouse
+	var camera := get_viewport().get_camera_3d()
+	var mouse_pos := get_viewport().get_mouse_position()
+	
+	# Get positioning
+	var origin := camera.project_ray_origin(mouse_pos)
+	var direction := camera.project_ray_normal(mouse_pos)
+	var end := origin + direction * 1000.0
+	
+	# Get raycast
+	var query := PhysicsRayQueryParameters3D.create(origin, end)
+	return get_world_3d().direct_space_state.intersect_ray(query)
+
+
+# SIGNAL CALLBACK FUNCTIONS
+
+func _on_sushi_detector_body_entered(body: Node3D) -> void:
+	if body.is_in_group("plate"):
+		var plate = body as Plate
+		
+		if plate:
+			plate_within_range = true
+
+
+func _on_sushi_detector_body_exited(body: Node3D) -> void:
+	if body.is_in_group("plate"):
+		var plate = body as Plate
+		
+		if plate:
+			plate_within_range = false

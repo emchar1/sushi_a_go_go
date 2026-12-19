@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://rotnvo3tskdj" path="res://scenes/conveyor_belt.tscn" id="1_386oa"]
 [ext_resource type="PackedScene" uid="uid://cuqamgrmkdhv4" path="res://scenes/table.tscn" id="1_bl4ss"]
 [ext_resource type="PackedScene" uid="uid://beeceqb8a01ys" path="res://scenes/belt_entry_exit.tscn" id="3_a74lg"]
+[ext_resource type="PackedScene" uid="uid://ng6smk6c1vu3" path="res://scenes/plate.tscn" id="4_c8xsp"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jpsmn"]
 albedo_color = Color(0.5176471, 0, 0.20392157, 1)
@@ -47,6 +48,15 @@ mesh = SubResource("BoxMesh_u3pco")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SushiStation" unique_id=1320011829]
 shape = SubResource("BoxShape3D_u3pco")
 
+[node name="Marker3D" type="Marker3D" parent="SushiStation" unique_id=636347222]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.5, 0)
+
+[node name="Marker3D2" type="Marker3D" parent="SushiStation" unique_id=1768830776]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+
+[node name="Marker3D3" type="Marker3D" parent="SushiStation" unique_id=712223636]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.5, 0)
+
 [node name="ConveyorBelt" parent="." unique_id=703128285 instance=ExtResource("1_386oa")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 belt_radius = 7.0
@@ -76,3 +86,14 @@ color = Color(0.5019608, 1, 0.5019608, 1)
 [node name="Table4" parent="Tables" unique_id=2046679182 instance=ExtResource("1_bl4ss")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1.5, -10)
 color = Color(0.5019608, 1, 1, 1)
+
+[node name="Plates" type="Node3D" parent="." unique_id=426134244]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 2, 0)
+
+[node name="Plate" parent="Plates" unique_id=450191735 instance=ExtResource("4_c8xsp")]
+
+[node name="Plate2" parent="Plates" unique_id=1419832563 instance=ExtResource("4_c8xsp")]
+
+[node name="Plate3" parent="Plates" unique_id=17367753 instance=ExtResource("4_c8xsp")]
+
+[node name="Plate4" parent="Plates" unique_id=1437495742 instance=ExtResource("4_c8xsp")]
