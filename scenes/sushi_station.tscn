@@ -1,20 +1,48 @@
 [gd_scene format=3 uid="uid://bd0sjjeg731nr"]
 
 [ext_resource type="Script" uid="uid://do0l2nlnsdu5v" path="res://scripts/sushi_station.gd" id="1_7rboj"]
+[ext_resource type="Shader" uid="uid://c5kmy664r441a" path="res://shaders/woodgrain.gdshader" id="2_4etiy"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bl4ss"]
-albedo_color = Color(0.8156863, 0.5019608, 0.17254902, 1)
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bvfpk"]
+render_priority = 0
+shader = ExtResource("2_4etiy")
+shader_parameter/wood_light = Color(0.55, 0.32, 0.16, 1)
+shader_parameter/wood_dark = Color(0.25, 0.12, 0.055, 1)
+shader_parameter/grain_scale = 4.0
+shader_parameter/grain_distortion = 0.15
+shader_parameter/grain_contrast = 1.0
+shader_parameter/grain_speed = 0.0
 
 [sub_resource type="BoxMesh" id="BoxMesh_4etiy"]
-material = SubResource("StandardMaterial3D_bl4ss")
+material = SubResource("ShaderMaterial_bvfpk")
 size = Vector3(6, 1, 2)
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bm6su"]
+render_priority = 0
+shader = ExtResource("2_4etiy")
+shader_parameter/wood_light = Color(0.55, 0.32, 0.16, 1)
+shader_parameter/wood_dark = Color(0.25, 0.12, 0.055, 1)
+shader_parameter/grain_scale = 4.0
+shader_parameter/grain_distortion = 0.15
+shader_parameter/grain_contrast = 1.0
+shader_parameter/grain_speed = 0.0
+
 [sub_resource type="BoxMesh" id="BoxMesh_bm6su"]
-material = SubResource("StandardMaterial3D_bl4ss")
+material = SubResource("ShaderMaterial_bm6su")
 size = Vector3(2, 1, 2)
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_owfb5"]
+render_priority = 0
+shader = ExtResource("2_4etiy")
+shader_parameter/wood_light = Color(0.55, 0.32, 0.16, 1)
+shader_parameter/wood_dark = Color(0.25, 0.12, 0.055, 1)
+shader_parameter/grain_scale = 4.0
+shader_parameter/grain_distortion = 0.15
+shader_parameter/grain_contrast = 1.0
+shader_parameter/grain_speed = 0.0
+
 [sub_resource type="BoxMesh" id="BoxMesh_owfb5"]
-material = SubResource("StandardMaterial3D_bl4ss")
+material = SubResource("ShaderMaterial_owfb5")
 size = Vector3(2, 1, 2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ub87s"]

@@ -1,0 +1,95 @@
+[gd_scene format=3 uid="uid://ba3emj06b7e7w"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jpsmn"]
+albedo_color = Color(1, 0.5137255, 0.5254902, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_u3pco"]
+material = SubResource("StandardMaterial3D_jpsmn")
+top_radius = 0.25
+bottom_radius = 0.1
+height = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_47650"]
+albedo_color = Color(0.7607843, 0.67058825, 0.67058825, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lb7rc"]
+albedo_color = Color(1, 0.5137255, 0.5254902, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_u3pco"]
+material = SubResource("StandardMaterial3D_lb7rc")
+radius = 0.3
+height = 0.75
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2lmhc"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_lb7rc"]
+material = SubResource("StandardMaterial3D_2lmhc")
+radius = 0.125
+height = 0.625
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bvfpk"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_u3pco"]
+material = SubResource("StandardMaterial3D_bvfpk")
+radius = 0.05
+height = 0.1
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_u3pco"]
+height = 2.5
+
+[node name="Salmon" type="RigidBody3D" unique_id=491393470]
+
+[node name="Mesh" type="Node3D" parent="." unique_id=530108164]
+
+[node name="Body" type="Node3D" parent="Mesh" unique_id=2055210634]
+
+[node name="Body" type="MeshInstance3D" parent="Mesh/Body" unique_id=1512875006]
+mesh = SubResource("CylinderMesh_u3pco")
+
+[node name="Fin" type="CSGPolygon3D" parent="Mesh/Body" unique_id=1114722388]
+transform = Transform3D(0.92453706, 0.3810921, 0, -0.3810921, 0.92453706, 0, 0, 0, 1, -0.1, 0, 0.05)
+polygon = PackedVector2Array(0, 0, 0, 0.5, 0, 0.5, 0.75, 0)
+depth = 0.1
+material = SubResource("StandardMaterial3D_47650")
+
+[node name="Fin2" type="CSGPolygon3D" parent="Mesh/Body" unique_id=1412765009]
+transform = Transform3D(-0.50000006, 0, -0.8660254, 0, 1, 0, 0.8660254, 0, -0.50000006, -0.05, 0, -0.05)
+polygon = PackedVector2Array(0, 0, 0, 0.5, 0, 0.5, 0.5, 0)
+depth = 0.1
+material = SubResource("StandardMaterial3D_47650")
+
+[node name="Fin3" type="CSGPolygon3D" parent="Mesh/Body" unique_id=570579095]
+transform = Transform3D(-0.50000006, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, -0.50000006, 0.05, 0, 0)
+polygon = PackedVector2Array(0, 0, 0, 0.5, 0, 0.5, 0.5, 0)
+depth = 0.1
+material = SubResource("StandardMaterial3D_47650")
+
+[node name="Fin4" type="CSGPolygon3D" parent="Mesh/Body" unique_id=999271445]
+transform = Transform3D(0.97251195, 0.23285285, 0, -0.23285283, 0.972512, 0, 0, 0, 1.0000004, -0.15, -0.75, 0.05)
+polygon = PackedVector2Array(0, 0, 0, 0.5, 0, 0.5, 0.5, 0)
+depth = 0.1
+material = SubResource("StandardMaterial3D_47650")
+
+[node name="Head" type="Node3D" parent="Mesh" unique_id=1402184738]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+
+[node name="Head" type="MeshInstance3D" parent="Mesh/Head" unique_id=478892171]
+mesh = SubResource("CapsuleMesh_u3pco")
+
+[node name="Mouth" type="MeshInstance3D" parent="Mesh/Head" unique_id=1052683757]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.11, 0.24908996, 0)
+mesh = SubResource("CapsuleMesh_lb7rc")
+
+[node name="Eye" type="MeshInstance3D" parent="Mesh/Head" unique_id=1440849008]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18476433, 0.1784668, 0.24203694)
+mesh = SubResource("SphereMesh_u3pco")
+
+[node name="Eye2" type="MeshInstance3D" parent="Mesh/Head" unique_id=536989570]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.185, 0.178, -0.242)
+mesh = SubResource("SphereMesh_u3pco")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=929621412]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+shape = SubResource("CapsuleShape3D_u3pco")

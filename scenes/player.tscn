@@ -33,5 +33,5 @@ shape = SubResource("CylinderShape3D_u3pco")
 [node name="Marker3D" type="Marker3D" parent="." index="3" unique_id=1667689065]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -1.5)
 
-[connection signal="body_entered" from="InteractableDetector" to="." method="_on_sushi_detector_body_entered"]
-[connection signal="body_exited" from="InteractableDetector" to="." method="_on_sushi_detector_body_exited"]
+[connection signal="body_entered" from="InteractableDetector" to="." method="_on_interactable_detector_body_entered"]
+[connection signal="body_exited" from="InteractableDetector" to="." method="_on_interactable_detector_body_exited"]
