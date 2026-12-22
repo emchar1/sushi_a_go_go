@@ -3,23 +3,23 @@ class_name SushiStation
 
 # PROPERTIES
 
-@onready var marker1 = $Markers/Marker3D
-@onready var marker2 = $Markers/Marker3D2
-@onready var marker3 = $Markers/Marker3D3
-@onready var marker4 = $Markers/Marker3D4
-@onready var marker5 = $Markers/Marker3D5
+@onready var interactable1 = $Interactables/SushiStationInteractable
+@onready var interactable2 = $Interactables/SushiStationInteractable2
+@onready var interactable3 = $Interactables/SushiStationInteractable3
+@onready var interactable4 = $Interactables/SushiStationInteractable4
+@onready var interactable5 = $Interactables/SushiStationInteractable5
 
 
 # FUNCTIONS
 
 func add_to_marker(node: Node3D, index: int) -> void:
-	var marker: Marker3D
+	var interactable: SushiStationInteractable
 	
 	match index:
-		1: marker = marker1
-		2: marker = marker2
-		3: marker = marker3
-		4: marker = marker4
-		5: marker = marker5
+		1: interactable = interactable1
+		2: interactable = interactable2
+		3: interactable = interactable3
+		4: interactable = interactable4
+		5: interactable = interactable5
 	
-	node.global_position = marker.global_position
+	interactable.add_to_marker(node)

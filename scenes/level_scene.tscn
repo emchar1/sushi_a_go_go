@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://bd0sjjeg731nr" path="res://scenes/sushi_station.tscn" id="1_fkwfp"]
 [ext_resource type="PackedScene" uid="uid://beeceqb8a01ys" path="res://scenes/belt_entry_exit.tscn" id="3_a74lg"]
 [ext_resource type="PackedScene" uid="uid://ng6smk6c1vu3" path="res://scenes/plate.tscn" id="4_c8xsp"]
+[ext_resource type="PackedScene" uid="uid://burqsj4tdmf7h" path="res://scenes/sushi.tscn" id="6_eohcs"]
+[ext_resource type="PackedScene" uid="uid://ba3emj06b7e7w" path="res://scenes/salmon.tscn" id="7_2m3ut"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jpsmn"]
 albedo_color = Color(0.5176471, 0, 0.20392157, 1)
@@ -15,7 +17,7 @@ top_radius = 12.0
 bottom_radius = 11.0
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_2lmhc"]
-radius = 8.0
+radius = 12.0
 
 [node name="LevelScene" type="Node3D" unique_id=866000741]
 
@@ -67,8 +69,22 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.25, 2.5, 0)
 
 [node name="Plate" parent="Plates" unique_id=450191735 instance=ExtResource("4_c8xsp")]
 
-[node name="Plate2" parent="Plates" unique_id=1419832563 instance=ExtResource("4_c8xsp")]
+[node name="Sushi" type="Node3D" parent="." unique_id=1914306436]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
 
-[node name="Plate3" parent="Plates" unique_id=17367753 instance=ExtResource("4_c8xsp")]
+[node name="Sushi" parent="Sushi" unique_id=1245069152 instance=ExtResource("6_eohcs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0647812, 0, -0.6756592)
 
-[node name="Plate4" parent="Plates" unique_id=1437495742 instance=ExtResource("4_c8xsp")]
+[node name="Sushi2" parent="Sushi" unique_id=1933119425 instance=ExtResource("6_eohcs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.017196655, 0, -0.5957031)
+type = 2
+
+[node name="Sushi3" parent="Sushi" unique_id=903064603 instance=ExtResource("6_eohcs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9215851, 0, -0.7233887)
+type = 1
+
+[node name="Salmon" parent="Sushi" unique_id=491393470 instance=ExtResource("7_2m3ut")]
+transform = Transform3D(0.018956318, -0.9998203, -1.4123405e-10, 0.0669206, 0.001268796, 0.9977575, -0.9975782, -0.01891381, 0.066932626, -1.9892135, 0, 1.0208011)
+
+[node name="Salmon2" parent="Sushi" unique_id=1473166404 instance=ExtResource("7_2m3ut")]
+transform = Transform3D(0.23864923, -0.97110593, 0, 1.890813e-07, 4.646672e-08, 1.0000001, -0.9711058, -0.2386492, 1.9470718e-07, -1.9289465, 0, 1.1330867)

@@ -8,8 +8,8 @@
 [sub_resource type="CylinderMesh" id="CylinderMesh_u3pco"]
 material = SubResource("StandardMaterial3D_lb7rc")
 
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_u3pco"]
-radius = 2.0
+[sub_resource type="BoxShape3D" id="BoxShape3D_u3pco"]
+size = Vector3(1, 1, 2)
 
 [node name="Player" unique_id=1375324655 groups=["player"] instance=ExtResource("1_3vyb7")]
 script = ExtResource("2_g2els")
@@ -23,15 +23,10 @@ transform = Transform3D(-0.50000006, -0.8660254, 0, 0.8660254, -0.50000006, 0, 0
 [node name="Eyebrow" parent="Body/Face/RightEye" parent_id_path=PackedInt32Array(1051592567) index="0" unique_id=758976220]
 transform = Transform3D(-0.50000006, 0.8660254, 0, -0.8660254, -0.50000006, 0, 0, 0, 1, 0, 0.3, 0)
 
-[node name="InteractableDetector" type="Area3D" parent="." index="2" unique_id=1866523541]
-collision_layer = 2
-collision_mask = 5
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractableDetector" index="0" unique_id=1131643192]
-shape = SubResource("CylinderShape3D_u3pco")
+[node name="ShapeCast3D" type="ShapeCast3D" parent="." index="2" unique_id=1855317246]
+shape = SubResource("BoxShape3D_u3pco")
+target_position = Vector3(0, 0, -1)
+collision_mask = 13
 
 [node name="Marker3D" type="Marker3D" parent="." index="3" unique_id=1667689065]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -1.5)
-
-[connection signal="body_entered" from="InteractableDetector" to="." method="_on_interactable_detector_body_entered"]
-[connection signal="body_exited" from="InteractableDetector" to="." method="_on_interactable_detector_body_exited"]

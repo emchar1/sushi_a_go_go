@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://ba3emj06b7e7w"]
 
+[ext_resource type="Script" uid="uid://8fplwd4mpyda" path="res://scripts/salmon.gd" id="1_76ot0"]
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jpsmn"]
 albedo_color = Color(1, 0.5137255, 0.5254902, 1)
 
@@ -40,6 +42,8 @@ height = 0.1
 height = 2.5
 
 [node name="Salmon" type="RigidBody3D" unique_id=491393470]
+collision_layer = 8
+script = ExtResource("1_76ot0")
 
 [node name="Mesh" type="Node3D" parent="." unique_id=530108164]
 

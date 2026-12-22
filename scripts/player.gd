@@ -3,17 +3,27 @@ class_name Player
 
 # PROPERTIES
 
+@onready var interaction_shape = $ShapeCast3D
 @onready var carry_marker = $Marker3D
 
-var plate_within_range: bool = false
 var carried_plate: Plate
 
 
 # FUNCTIONS
 
+func _ready() -> void:
+	super._ready()
+	
+	# Counter-rotate ray to player's x-tilt so it's always level
+	interaction_shape.global_rotation.x = 0.0
+	name = "Player"
+
+
 func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
 	_read_input()
+	
+	velocity.y += get_gravity().y * delta
 	
 	if carried_plate:
 		carried_plate.global_position = carry_marker.global_position
@@ -27,58 +37,18 @@ func _read_input() -> void:
 		"move_down"
 	)
 	
-	var confirm_dragged = (
-		Input.is_action_pressed("action_confirm")
-	)
+	var action_pressed = Input.is_action_just_pressed("action_confirm")
 	
-	var confirm_pressed = (
-		Input.is_action_just_released("action_confirm")
-	)
-	
-	var cancel_pressed = (
-		Input.is_action_just_released("action_cancel")
-	)
-	
-	if confirm_dragged:
-		#print("Dragging...")
-		pass
-	
-	if confirm_pressed:
-		print("Confirm pressed")
-	
-	if cancel_pressed:
-		print("Cancel pressed")
+	if action_pressed:
+		interact()
 
 
-func get_mouse_collision() -> Dictionary:
-	# Get camera and mouse
-	var camera := get_viewport().get_camera_3d()
-	var mouse_pos := get_viewport().get_mouse_position()
+func interact() -> void:
+	if not interaction_shape.is_colliding():
+		return
 	
-	# Get positioning
-	var origin := camera.project_ray_origin(mouse_pos)
-	var direction := camera.project_ray_normal(mouse_pos)
-	var end := origin + direction * 1000.0
-	
-	# Get raycast
-	var query := PhysicsRayQueryParameters3D.create(origin, end)
-	
-	return get_world_3d().direct_space_state.intersect_ray(query)
-
-
-# SIGNAL CALLBACK FUNCTIONS
-
-func _on_sushi_detector_body_entered(body: Node3D) -> void:
-	if body.is_in_group("plate"):
-		var plate = body as Plate
+	for i in range(interaction_shape.get_collision_count()):
+		var collider = interaction_shape.get_collider(i)
 		
-		if plate:
-			plate_within_range = true
-
-
-func _on_sushi_detector_body_exited(body: Node3D) -> void:
-	if body.is_in_group("plate"):
-		var plate = body as Plate
-		
-		if plate:
-			plate_within_range = false
+		if collider.has_method("interact"):
+			collider.interact(self)
