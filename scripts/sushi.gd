@@ -44,3 +44,17 @@ func _ready() -> void:
 	rice.scale = node_scale
 	nori.scale = node_scale
 	collision.scale = node_scale
+
+
+func interact(person: CharacterBody3D) -> void:
+	var type_str: String
+	
+	match type:
+		Type.SALMON:
+			type_str = "Salmon"
+		Type.TUNA:
+			type_str = "Tuna"
+		Type.VEGGIE:
+			type_str = "Veggie"
+	
+	print("Interact.Sushi(", type_str, "): ", person.name)

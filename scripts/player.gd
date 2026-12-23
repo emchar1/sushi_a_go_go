@@ -16,7 +16,6 @@ func _ready() -> void:
 	
 	# Counter-rotate ray to player's x-tilt so it's always level
 	interaction_shape.global_rotation.x = 0.0
-	name = "Player"
 
 
 func _physics_process(delta: float) -> void:

@@ -11,3 +11,7 @@ class_name ConveyorBelt
 
 func _ready() -> void:
 	pass
+
+
+func interact(person: CharacterBody3D) -> void:
+	print("Interact.Conveyor Belt: ", person.name)

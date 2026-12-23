@@ -4,7 +4,7 @@ class_name Plate
 # PROPERTIES
 
 enum Location {
-	TABLE, BELT, ENTRY, EXIT, PLAYER, NONE
+	TABLE, BELT, EXIT, PLAYER, NONE
 }
 
 signal did_finish_eating(plate: Plate)
@@ -18,8 +18,8 @@ var move_dir: float
 var location: Location = Location.NONE
 
 var belt_center: Vector3
-var belt_radius: float
-var belt_speed: float
+var belt_radius: float = 8
+var belt_speed: float = PI / 4
 var belt_angle: float
 
 var eat_speed: float = 5.0
@@ -84,6 +84,30 @@ func add_sushi(sushi_type: SushiGroup.Type) -> void:
 	sushi_node.add_child(sushi_group)
 
 
+func interact(person: CharacterBody3D) -> void:
+	print("Interact.Plate: ", person.name)
+
+
+func carry(player: Player) -> void:
+	player.carried_plate = self
+	location = Location.PLAYER
+	_turn_off_world_collision_mask()
+
+
+func drop_off(player: Player, point: Node3D) -> void:
+	player.carried_plate = null
+	location = Location.NONE
+	_turn_on_world_collision_mask()
+
+
+func _turn_off_world_collision_mask() -> void:
+	collision_mask = 0
+
+
+func _turn_on_world_collision_mask() -> void:
+	collision_mask = 1
+
+
 # SIGNAL CALLBACK FUNCTIONS
 
 func _on_belt_detector_body_entered(body: Node3D) -> void:
@@ -94,17 +118,17 @@ func _on_belt_detector_body_entered(body: Node3D) -> void:
 			return
 		
 		if entry_exit.type == BeltEntryExit.Type.ENTRY:
-			location = Location.ENTRY
+			location = Location.BELT
 		elif entry_exit.type == BeltEntryExit.Type.EXIT:
 			if has_sushi:
 				return
 			
 			location = Location.EXIT
-			entry_exit.stack_plate(self)
 	elif body.is_in_group("conveyor_belt"):
+		if location == Location.PLAYER:
+			return
+		
 		var conveyor_belt = body as ConveyorBelt
 		
 		if conveyor_belt:
 			location = Location.BELT
-			belt_radius = conveyor_belt.belt_radius
-			belt_speed = body.speed
