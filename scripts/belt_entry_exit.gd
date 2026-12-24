@@ -32,7 +32,7 @@ func stack_plate(plate: Plate) -> void:
 		plate,
 		"global_position",
 		marker.global_position,
-		0.25
+		0.1
 	)
 	
 	plates.append(plate)
@@ -41,13 +41,10 @@ func stack_plate(plate: Plate) -> void:
 
 func get_plate() -> Plate:
 	if plates.is_empty():
-		print("Empty")
 		return null
 	
 	var plate = plates.pop_front()
-	
 	print("BeltEntryExit.get_plate() stack count: ", plates.size())
-	
 	return plate
 
 
@@ -59,8 +56,6 @@ func _on_plate_detector_body_entered(body: Node3D) -> void:
 		
 		if not plate:
 			return
-		
-		print("plate.location: ", plate.location)
 		
 		if plate.location == Plate.Location.PLAYER:
 			return

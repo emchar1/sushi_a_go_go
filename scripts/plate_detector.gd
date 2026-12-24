@@ -14,7 +14,17 @@ func interact(person: CharacterBody3D) -> void:
 	if not player or not parent:
 		return
 	
-	var plate = parent.get_plate()
-	
-	if plate:
-		plate.carry(player)
+	if parent.type == BeltEntryExit.Type.ENTRY:
+		pass
+	elif parent.type == BeltEntryExit.Type.EXIT:
+		var plate: Plate
+		
+		if player.carried_plate:
+			plate = player.carried_plate
+			plate.drop_off(player)
+			parent.stack_plate(plate)
+		else:
+			plate = parent.get_plate()
+			
+			if plate:
+				plate.carry(player)

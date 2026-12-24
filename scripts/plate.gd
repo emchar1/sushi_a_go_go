@@ -94,9 +94,9 @@ func carry(player: Player) -> void:
 	_turn_off_world_collision_mask()
 
 
-func drop_off(player: Player, point: Node3D) -> void:
+func drop_off(player: Player) -> void:
 	player.carried_plate = null
-	location = Location.NONE
+	location = Location.EXIT
 	_turn_on_world_collision_mask()
 
 
