@@ -27,14 +27,7 @@ func _ready() -> void:
 
 
 func stack_plate(plate: Plate) -> void:
-	var tween = create_tween()
-	tween.tween_property(
-		plate,
-		"global_position",
-		marker.global_position,
-		0.1
-	)
-	
+	plate.global_position = marker.global_position
 	plates.append(plate)
 	print("BeltEntryExit.stack_plate() stack count: ", plates.size())
 

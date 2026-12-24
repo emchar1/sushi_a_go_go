@@ -84,27 +84,15 @@ func add_sushi(sushi_type: SushiGroup.Type) -> void:
 	sushi_node.add_child(sushi_group)
 
 
-func interact(person: CharacterBody3D) -> void:
-	print("Interact.Plate: ", person.name)
-
-
 func carry(player: Player) -> void:
 	player.carried_plate = self
 	location = Location.PLAYER
-	_turn_off_world_collision_mask()
+	collision_mask = 0
 
 
 func drop_off(player: Player) -> void:
 	player.carried_plate = null
 	location = Location.EXIT
-	_turn_on_world_collision_mask()
-
-
-func _turn_off_world_collision_mask() -> void:
-	collision_mask = 0
-
-
-func _turn_on_world_collision_mask() -> void:
 	collision_mask = 1
 
 
