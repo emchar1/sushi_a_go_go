@@ -17,7 +17,6 @@ const SUSHI_GROUP_SCENE = preload("res://scenes/sushi_group.tscn")
 var move_dir: float
 var location: Location = Location.NONE
 
-var belt_center: Vector3
 var belt_radius: float = 8
 var belt_speed: float = PI / 4
 var belt_angle: float
@@ -61,6 +60,7 @@ func _eat_sushi(delta: float) -> void:
 	if eat_timer >= eat_speed:
 		did_finish_eating.emit(self)
 		eat_timer = 0.0
+		belt_angle = 0.0
 		location = Location.BELT
 		
 		for node in sushi_node.get_children():
@@ -72,8 +72,8 @@ func _move_on_belt(delta: float) -> void:
 		return
 	
 	belt_angle += belt_speed * delta
-	global_position.x = belt_center.x + cos(belt_angle) * belt_radius
-	global_position.z = belt_center.z + sin(belt_angle) * belt_radius
+	global_position.x = cos(belt_angle) * belt_radius
+	global_position.z = sin(belt_angle) * belt_radius
 
 
 func add_sushi(sushi_type: SushiGroup.Type) -> void:
