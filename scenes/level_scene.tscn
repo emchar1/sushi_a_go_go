@@ -50,19 +50,19 @@ transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70
 
 [node name="Table" parent="Tables" unique_id=97247728 instance=ExtResource("1_bl4ss")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 10, 1.5, 0)
-color = Color(1, 0.5019608, 1, 1)
+color = Color(0.5294118, 0.10980392, 0.14901961, 1)
 
 [node name="Table2" parent="Tables" unique_id=1858081135 instance=ExtResource("1_bl4ss")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 10)
-color = Color(1, 1, 0.5019608, 1)
+color = Color(0.78431374, 0.6745098, 0.5176471, 1)
 
 [node name="Table3" parent="Tables" unique_id=412753541 instance=ExtResource("1_bl4ss")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -10, 1.5, 0)
-color = Color(0.5019608, 1, 0.5019608, 1)
+color = Color(0.011764706, 0.43529412, 0.30980393, 1)
 
 [node name="Table4" parent="Tables" unique_id=2046679182 instance=ExtResource("1_bl4ss")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1.5, -10)
-color = Color(0.5019608, 1, 1, 1)
+color = Color(0.22352941, 0.101960786, 0.3372549, 1)
 
 [node name="Plates" type="Node3D" parent="." unique_id=426134244]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 2, 0)

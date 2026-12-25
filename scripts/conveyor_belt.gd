@@ -14,4 +14,4 @@ func _ready() -> void:
 
 
 func interact(person: CharacterBody3D) -> void:
-	print("Interact.Conveyor Belt: ", person.name)
+	pass

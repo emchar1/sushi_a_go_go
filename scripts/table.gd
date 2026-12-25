@@ -1,9 +1,13 @@
+@tool
 extends StaticBody3D
 class_name Table
 
 # PROPERTIES
 
-@export var color: Color
+@export var color: Color:
+	set(value):
+		color = value
+		_set_table_color()
 
 @onready var mesh = $MeshInstance3D
 @onready var player_marker = $PlayerMarker3D
@@ -20,10 +24,12 @@ func _ready() -> void:
 
 
 func _set_table_color() -> void:
-	var material = StandardMaterial3D.new()
-	material.albedo_color = color
+	if not is_inside_tree():
+		return
 	
-	mesh.set_surface_override_material(0, material)
+	var material := StandardMaterial3D.new()
+	material.albedo_color = color
+	mesh.material_override = material
 
 
 # SIGNAL CALLBACK FUNCTIONS

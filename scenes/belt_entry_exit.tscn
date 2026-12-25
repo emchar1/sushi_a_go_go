@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://beeceqb8a01ys"]
 
 [ext_resource type="Script" uid="uid://bjbbvnvhc3g46" path="res://scripts/belt_entry_exit.gd" id="1_1qs6n"]
-[ext_resource type="Script" uid="uid://b5xi6a6d23qlb" path="res://scripts/plate_detector.gd" id="2_uuwrg"]
+[ext_resource type="PackedScene" uid="uid://cbmgfv3sp130q" path="res://scenes/interactable.tscn" id="3_pw820"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_41uit"]
 resource_local_to_scene = true
@@ -9,9 +9,6 @@ albedo_color = Color(0, 0.5254902, 0.5254902, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1qs6n"]
 size = Vector3(1.5, 1, 3)
-
-[sub_resource type="SphereShape3D" id="SphereShape3D_u3pco"]
-radius = 1.0
 
 [node name="BeltEntryExit" type="StaticBody3D" unique_id=988154015 groups=["belt_entry_exit"]]
 collision_mask = 0
@@ -27,15 +24,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 0.5, 0)
 shape = SubResource("BoxShape3D_1qs6n")
 debug_color = Color(0.7516752, 0.45626223, 0.1317535, 0.41960785)
 
-[node name="PlateDetector" type="Area3D" parent="." unique_id=1137443315]
+[node name="PlateInteractable" parent="." unique_id=1210173876 instance=ExtResource("3_pw820")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 collision_mask = 4
-script = ExtResource("2_uuwrg")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="PlateDetector" unique_id=1992129632]
-shape = SubResource("SphereShape3D_u3pco")
+[node name="BeltInteractable" parent="." unique_id=922304475 instance=ExtResource("3_pw820")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1, 0)
+collision_mask = 4
 
-[node name="Marker3D" type="Marker3D" parent="." unique_id=165132029]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-
-[connection signal="body_entered" from="PlateDetector" to="." method="_on_plate_detector_body_entered"]
+[connection signal="body_entered" from="PlateInteractable" to="." method="_on_plate_interactable_body_entered"]
+[connection signal="body_entered" from="BeltInteractable" to="." method="_on_belt_interactable_body_entered"]

@@ -57,4 +57,4 @@ func interact(person: CharacterBody3D) -> void:
 		Type.VEGGIE:
 			type_str = "Veggie"
 	
-	print("Interact.Sushi(", type_str, "): ", person.name)
+	pass

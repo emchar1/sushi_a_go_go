@@ -1,12 +1,13 @@
 [gd_scene format=3 uid="uid://cbmgfv3sp130q"]
 
-[ext_resource type="Script" uid="uid://bwbqa2ok6oyk3" path="res://scripts/sushi_station_interactable.gd" id="1_dfmfc"]
+[ext_resource type="Script" uid="uid://bwbqa2ok6oyk3" path="res://scripts/interactable.gd" id="1_56v82"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_u3pco"]
+radius = 1.0
 
-[node name="SushiStationInteractable" type="Area3D" unique_id=1210173876 groups=["sushi_station"]]
+[node name="Interactable" type="Area3D" unique_id=1210173876 groups=["interactable"]]
 collision_mask = 0
-script = ExtResource("1_dfmfc")
+script = ExtResource("1_56v82")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1753009494]
 shape = SubResource("SphereShape3D_u3pco")

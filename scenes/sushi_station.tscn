@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://do0l2nlnsdu5v" path="res://scripts/sushi_station.gd" id="1_7rboj"]
 [ext_resource type="Shader" uid="uid://c5kmy664r441a" path="res://shaders/woodgrain.gdshader" id="2_4etiy"]
-[ext_resource type="PackedScene" uid="uid://cbmgfv3sp130q" path="res://scenes/sushi_station_interactable.tscn" id="3_bm6su"]
+[ext_resource type="PackedScene" uid="uid://cbmgfv3sp130q" path="res://scenes/interactable.tscn" id="3_bm6su"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_bvfpk"]
 render_priority = 0
@@ -80,17 +80,17 @@ shape = SubResource("BoxShape3D_afq0m")
 
 [node name="Interactables" type="Node3D" parent="." unique_id=1036917870]
 
-[node name="SushiStationInteractable" parent="Interactables" unique_id=1210173876 instance=ExtResource("3_bm6su")]
+[node name="Interactable" parent="Interactables" unique_id=1210173876 instance=ExtResource("3_bm6su")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 
-[node name="SushiStationInteractable2" parent="Interactables" unique_id=448874153 instance=ExtResource("3_bm6su")]
+[node name="Interactable2" parent="Interactables" unique_id=448874153 instance=ExtResource("3_bm6su")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.5, 0)
 
-[node name="SushiStationInteractable3" parent="Interactables" unique_id=1476889304 instance=ExtResource("3_bm6su")]
+[node name="Interactable3" parent="Interactables" unique_id=1476889304 instance=ExtResource("3_bm6su")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.5, 0)
 
-[node name="SushiStationInteractable4" parent="Interactables" unique_id=108424412 instance=ExtResource("3_bm6su")]
+[node name="Interactable4" parent="Interactables" unique_id=108424412 instance=ExtResource("3_bm6su")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.5, 2)
 
-[node name="SushiStationInteractable5" parent="Interactables" unique_id=1987798445 instance=ExtResource("3_bm6su")]
+[node name="Interactable5" parent="Interactables" unique_id=1987798445 instance=ExtResource("3_bm6su")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.5, 2)
