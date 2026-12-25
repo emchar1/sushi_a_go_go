@@ -13,7 +13,6 @@ enum Type {
 		type = value
 		_set_color()
 
-
 @onready var plate_interactable = $PlateInteractable
 
 var plates: Array[Plate] = []

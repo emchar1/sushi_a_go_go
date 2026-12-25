@@ -3,8 +3,7 @@ class_name Player
 
 # PROPERTIES
 
-@onready var interaction_shape = $ShapeCast3D
-@onready var carry_marker = $Marker3D
+@onready var interactable = $Interactable
 
 var carried_plate: Plate
 
@@ -15,7 +14,8 @@ func _ready() -> void:
 	super._ready()
 	
 	# Counter-rotate ray to player's x-tilt so it's always level
-	interaction_shape.global_rotation.x = 0.0
+	interactable.global_rotation.x = -22.0
+	interactable.parent = self
 
 
 func _physics_process(delta: float) -> void:
@@ -25,7 +25,7 @@ func _physics_process(delta: float) -> void:
 	velocity.y += get_gravity().y * delta
 	
 	if carried_plate:
-		carried_plate.global_position = carry_marker.global_position
+		interactable.add_to_marker(carried_plate)
 
 
 func _read_input() -> void:
@@ -43,11 +43,10 @@ func _read_input() -> void:
 
 
 func interact() -> void:
-	if not interaction_shape.is_colliding():
-		return
+	for body in interactable.get_overlapping_bodies():
+		if body.has_method("interact"):
+			body.interact(self)
 	
-	for i in range(interaction_shape.get_collision_count()):
-		var collider = interaction_shape.get_collider(i)
-		
-		if collider.has_method("interact"):
-			collider.interact(self)
+	for area in interactable.get_overlapping_areas():
+		if area.has_method("interact"):
+			area.interact(self)
