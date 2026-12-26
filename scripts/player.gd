@@ -25,7 +25,7 @@ func _physics_process(delta: float) -> void:
 	velocity.y += get_gravity().y * delta
 	
 	if carried_plate:
-		interactable.add_to_marker(carried_plate)
+		interactable.add_to_marker(carried_plate, 0.0)
 
 
 func _read_input() -> void:
