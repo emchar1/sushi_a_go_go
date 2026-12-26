@@ -11,7 +11,3 @@ class_name ConveyorBelt
 
 func _ready() -> void:
 	pass
-
-
-func interact(person: CharacterBody3D) -> void:
-	pass

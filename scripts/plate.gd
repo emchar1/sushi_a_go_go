@@ -19,7 +19,7 @@ var location: Location = Location.NONE
 
 var belt_radius: float = 8
 var belt_speed: float = PI / 4
-var belt_angle: float
+var belt_angle: float = 0
 
 var eat_speed: float = 5.0
 var eat_timer: float = 0.0
@@ -90,33 +90,8 @@ func carry(player: Player) -> void:
 	collision_mask = 0
 
 
-func drop_off(player: Player) -> void:
+func drop_off(player: Player, to_location: Location) -> void:
 	player.carried_plate = null
-	location = Location.EXIT
+	location = to_location
+	belt_angle = 0.0
 	collision_mask = 1
-
-
-# SIGNAL CALLBACK FUNCTIONS
-
-func _on_belt_detector_body_entered(body: Node3D) -> void:
-	if body.is_in_group("belt_entry_exit"):
-		var entry_exit = body as BeltEntryExit
-		
-		if not entry_exit:
-			return
-		
-		if entry_exit.type == BeltEntryExit.Type.ENTRY:
-			location = Location.BELT
-		elif entry_exit.type == BeltEntryExit.Type.EXIT:
-			if has_sushi:
-				return
-			
-			location = Location.EXIT
-	elif body.is_in_group("conveyor_belt"):
-		if location == Location.PLAYER:
-			return
-		
-		var conveyor_belt = body as ConveyorBelt
-		
-		if conveyor_belt:
-			location = Location.BELT

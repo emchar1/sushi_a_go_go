@@ -37,7 +37,7 @@ func _set_color() -> void:
 func stack_plate(plate: Plate) -> void:
 	plate_interactable.add_to_marker(plate)
 	plates.append(plate)
-	print("BeltEntryExit.stack_plate() stack count: ", plates.size())
+	print("stack count: ", plates.size())
 
 
 func get_plate() -> Plate:
@@ -46,7 +46,7 @@ func get_plate() -> Plate:
 		return null
 	
 	var plate = plates.pop_front()
-	print("BeltEntryExit.get_plate() stack count: ", plates.size())
+	print("stack count: ", plates.size())
 	return plate
 
 
@@ -87,8 +87,7 @@ func _on_plate_interactable_body_entered(body: Node3D) -> void:
 		if plate.location == Plate.Location.PLAYER:
 			return
 		
-		#print("Stacking plate...")
-		#stack_plate(body)
+		stack_plate(plate)
 
 
 func _on_belt_interactable_body_entered(body: Node3D) -> void:
@@ -103,5 +102,4 @@ func _on_belt_interactable_body_entered(body: Node3D) -> void:
 		
 		if type == Type.EXIT:
 			plate.location = Plate.Location.EXIT
-			stack_plate(plate)
-			#print("found a plate!")
+			plate_interactable.add_to_marker(plate)

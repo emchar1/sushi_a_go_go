@@ -43,10 +43,6 @@ func _read_input() -> void:
 
 
 func interact() -> void:
-	for body in interactable.get_overlapping_bodies():
-		if body.has_method("interact"):
-			body.interact(self)
-	
 	for area in interactable.get_overlapping_areas():
 		if area.has_method("interact"):
 			area.interact(self)
