@@ -17,7 +17,7 @@ const SUSHI_GROUP_SCENE = preload("res://scenes/sushi_group.tscn")
 var move_dir: float
 var location: Location = Location.NONE
 
-var belt_radius: float = 8
+var belt_radius: float = 7
 var belt_speed: float = PI / 4
 var belt_angle: float = 0
 
