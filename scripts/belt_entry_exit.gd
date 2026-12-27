@@ -14,6 +14,7 @@ enum Type {
 		_set_color()
 
 @onready var plate_interactable = $PlateInteractable
+@onready var belt_interactable = $BeltInteractable
 
 var plates: Array[Plate] = []
 
@@ -40,14 +41,19 @@ func stack_plate(plate: Plate) -> void:
 	print("stack count: ", plates.size())
 
 
-func get_plate() -> Plate:
+func grab_plate() -> Plate:
 	if plates.is_empty():
-		print("No plates stacked!!!")
+		print("Stack empty.")
 		return null
 	
 	var plate = plates.pop_front()
 	print("stack count: ", plates.size())
 	return plate
+
+
+func move_plate_to_belt(plate: Plate) -> void:
+	await belt_interactable.add_to_marker(plate, 0.8)
+	plate.location = Plate.Location.BELT
 
 
 func interact(person: CharacterBody3D) -> void:
@@ -60,7 +66,9 @@ func interact(person: CharacterBody3D) -> void:
 		var plate: Plate = player.carried_plate
 		
 		if plate:
-			plate.drop_off(player, Plate.Location.BELT)
+			plate.drop_off(player, Plate.Location.ENTRY)
+			await plate_interactable.add_to_marker(plate)
+			move_plate_to_belt(plate)
 	elif type == BeltEntryExit.Type.EXIT:
 		var plate: Plate
 		
@@ -69,7 +77,7 @@ func interact(person: CharacterBody3D) -> void:
 			plate.drop_off(player, Plate.Location.EXIT)
 			stack_plate(plate)
 		else:
-			plate = get_plate()
+			plate = grab_plate()
 			
 			if plate:
 				plate.carry(player)
@@ -87,7 +95,8 @@ func _on_plate_interactable_body_entered(body: Node3D) -> void:
 		if plate.location == Plate.Location.PLAYER:
 			return
 		
-		stack_plate(plate)
+		if type == Type.EXIT:
+			stack_plate(plate)
 
 
 func _on_belt_interactable_body_entered(body: Node3D) -> void:

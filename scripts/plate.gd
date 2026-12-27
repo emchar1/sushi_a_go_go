@@ -4,7 +4,7 @@ class_name Plate
 # PROPERTIES
 
 enum Location {
-	TABLE, BELT, EXIT, PLAYER, NONE
+	TABLE, BELT, ENTRY, EXIT, PLAYER, NONE
 }
 
 signal did_finish_eating(plate: Plate)
@@ -60,7 +60,6 @@ func _eat_sushi(delta: float) -> void:
 	if eat_timer >= eat_speed:
 		did_finish_eating.emit(self)
 		eat_timer = 0.0
-		belt_angle = 0.0
 		location = Location.BELT
 		
 		for node in sushi_node.get_children():

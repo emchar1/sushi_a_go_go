@@ -36,3 +36,5 @@ func add_to_marker(node: Node3D, move_duration: float = 0.1) -> void:
 		marker.global_position,
 		move_duration
 	)
+	
+	await tween.finished
